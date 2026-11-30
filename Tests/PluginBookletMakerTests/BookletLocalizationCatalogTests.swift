@@ -11,7 +11,10 @@ final class BookletLocalizationCatalogTests: XCTestCase {
     // MARK: - Fixtures
 
     /// 包内所有随包分发的语言。缺任意一个都视为目录不完整。
-    private static let requiredLanguages = ["en", "zh-Hans", "zh-Hant", "zh-HK", "zh-TW"]
+    private static let requiredLanguages = [
+        "en", "zh-Hans", "zh-Hant", "zh-HK", "zh-TW",
+        "ja", "ko", "de", "fr", "es",
+    ]
 
     /// 仓库根目录。由本文件路径上溯推导，避免依赖测试 bundle 的资源布局
     /// （目录挂在 `PluginBookletMaker` target 上，测试 target 看不到它）。
