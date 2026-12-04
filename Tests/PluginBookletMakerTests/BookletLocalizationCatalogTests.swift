@@ -1,4 +1,5 @@
 import XCTest
+@testable import PluginBookletMaker
 
 /// 本地化目录（`Resources/Localizable.xcstrings`）的完整性守卫。
 ///
@@ -213,5 +214,21 @@ final class BookletLocalizationCatalogTests: XCTestCase {
 
         XCTAssertEqual(root["sourceLanguage"] as? String, "en")
         XCTAssertEqual(root["version"] as? String, "1.0")
+    }
+
+    /// 折叠演示的步骤标题与说明必须都在目录里。
+    ///
+    /// 这些 key 由 `BookletFoldPhase` 以字符串形式返回，不经过
+    /// `BookletLocalization.string("…")` 字面量调用，上面的引用扫描抓不到，
+    /// 写错时界面会静默显示英文原文。
+    func testFoldShowcasePhaseKeysExistInCatalog() throws {
+        let catalog = try loadCatalog()
+        var missing: [String] = []
+        for phase in BookletFoldPhase.allCases {
+            for key in [phase.titleKey, phase.captionKey] where catalog[key] == nil {
+                missing.append("步骤 \(phase.stepNumber)：\(key)")
+            }
+        }
+        XCTAssertTrue(missing.isEmpty, "折叠演示缺少译文：\n" + missing.joined(separator: "\n"))
     }
 }
