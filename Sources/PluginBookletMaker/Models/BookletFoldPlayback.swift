@@ -34,11 +34,11 @@ final class BookletFoldPlayback: ObservableObject {
         return BookletFoldTimeline.clamp(min(playhead + elapsed, stopAt))
     }
 
-    /// 首次进入时自动播一遍；减弱动态效果时停在印好的纸张上，不自动播放。
+    /// 首次进入时自动播一遍；减弱动态效果时停在 8 页散页上，不自动播放。
     func start() {
         guard !isPlaying, playhead == 0 else { return }
         if reduceMotion {
-            playhead = BookletFoldPhase.print.settledTime
+            playhead = BookletFoldPhase.source.settledTime
             return
         }
         play(from: 0, to: BookletFoldTimeline.length)

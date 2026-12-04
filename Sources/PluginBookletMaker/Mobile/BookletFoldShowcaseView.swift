@@ -6,10 +6,11 @@ import UIKit
 
 /// 点首页「动效」后铺满全屏的折叠演示。
 ///
-/// 想看动效说明用户想弄清楚「一张 A4 怎么变成一本小册子」。演示因此
-/// 做成可控制的四步：播一遍停在 2/7 跨页上（页序为什么这样排，一眼可见），
-/// 步骤标签可点、可暂停、可重播，每一步都配一句说明。原先的循环播放
-/// 停不下来，且超过一半时间里标签高亮的是「装订」，用户无从对照。
+/// 想看动效说明用户想弄清楚「一个 PDF 怎么变成小册子」。演示因此做成可控制的
+/// 四步，与首页卡片上的四步一一对应：原 PDF → 转换为 A4 → 双面打印 → 对折装订。
+/// 播一遍停在封底上（页序为什么这样排，翻一遍就明白），步骤标签可点、可暂停、
+/// 可重播，每一步都配一句说明。原先的循环播放停不下来，且超过一半时间里标签
+/// 高亮的是「装订」，用户无从对照。
 struct BookletFoldShowcaseView: View {
     let onClose: () -> Void
 
@@ -25,7 +26,7 @@ struct BookletFoldShowcaseView: View {
                     VStack(spacing: 0) {
                         Spacer(minLength: 12)
                         // 首次布局宽度为 0 时会得到负宽，先夹到合理区间。
-                        animatedStage(sheetWidth: min(max(geometry.size.width - 72, 120), 440))
+                        animatedStage(sceneWidth: min(max(geometry.size.width - 48, 160), 440))
                         // 开了「减弱动态效果」就没有连续动画可播，播放键会变成
                         // 一个点了就违背该设置的按钮；四个步骤标签已经够用。
                         if !reduceMotion {
@@ -60,25 +61,21 @@ struct BookletFoldShowcaseView: View {
 
     /// 画面、步骤标签与说明都跟着时间走，所以一起放进 TimelineView；
     /// 播放键只依赖播放状态，放在外面，暂停时也能刷新标题。
-    private func animatedStage(sheetWidth: CGFloat) -> some View {
-        let pageHeight = sheetWidth * 210 / 297
+    private func animatedStage(sceneWidth: CGFloat) -> some View {
+        let scale = sceneWidth / BookletFoldScene.designWidth
         return TimelineView(.animation(paused: !playback.isPlaying)) { context in
             let time = playback.time(at: context.date)
             let phase = BookletFoldPhase.at(time)
             VStack(spacing: 0) {
-                BookletFoldScene(
-                    time: time,
-                    images: thumbnails.images,
-                    pageHeight: pageHeight
-                )
-                .frame(width: sheetWidth + 40, height: pageHeight + 48)
-                .background(
-                    BookletMobileStyle.softAccent,
-                    in: RoundedRectangle(cornerRadius: 28, style: .continuous)
-                )
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel(BookletLocalization.string(phase.captionKey))
-                .accessibilityIdentifier("booklet.showcase.stage")
+                BookletFoldScene(time: time, images: thumbnails.images, scale: scale)
+                    .padding(14)
+                    .background(
+                        BookletMobileStyle.softAccent,
+                        in: RoundedRectangle(cornerRadius: 28, style: .continuous)
+                    )
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(BookletLocalization.string(phase.captionKey))
+                    .accessibilityIdentifier("booklet.showcase.stage")
 
                 stepChips(phase)
                     .padding(.top, 18)
@@ -169,253 +166,514 @@ struct BookletFoldShowcaseView: View {
 
 // MARK: - Fold Scene
 
-/// A4 张沿中线折成小册子的动效。
+/// 一个 PDF 变成小册子的全过程，只负责把 `BookletFoldTimeline` 上的某一刻画出来。
 ///
-/// 时间轴由 `BookletFoldTimeline` 给出，画面只负责把某个时刻画出来：
-/// 印刷 → 翻折 → 装订 → 翻开封面露出 2/7 跨页。所有尺寸都由 `pageHeight`
-/// 推导，细节（圆角、纸厚、页码角标）按 `scale` 同步缩放。
+/// 画面分三段：8 页散页 → 两张 A4（正反两面）→ 4 张纸页的小册子。
+/// 场景按 320×250 的设计稿坐标摆位，所有尺寸乘以 `scale`，因此纸页比例与
+/// 真实纸张一致，圆角、描边、页码角标同步缩放。
 struct BookletFoldScene: View {
     let time: TimeInterval
     let images: [Int: UIImage]
-    var pageHeight: CGFloat = 128
+    var scale: CGFloat = 1
 
-    private var scale: CGFloat { pageHeight / 128 }
-    private var pageWidth: CGFloat { pageHeight * DemoStoryStyle.pageAspectRatio }
-    private var sheetWidth: CGFloat { pageHeight * 297 / 210 }
-    private var sheetPadding: CGFloat { 4.5 * scale }
-    /// 动效里两页紧贴（不留中缝）：翻过去的一页要正好盖住另一页。
-    private var cellWidth: CGFloat { (sheetWidth - sheetPadding * 2) / 2 }
-    private var cellHeight: CGFloat { pageHeight - sheetPadding * 2 }
-    /// 纸张四周留一点空间给 3D 旋转时的透视投影。
-    private var sceneWidth: CGFloat { sheetWidth + 7 * scale }
-    private var sceneHeight: CGFloat { pageHeight + 10 * scale }
+    static let designWidth: CGFloat = 320
+    static let designHeight: CGFloat = 250
 
-    private var foldAngle: Double {
-        179 * ramp(BookletFoldTimeline.foldStart, BookletFoldTimeline.foldEnd)
+    /// 设计稿尺寸（pt）。
+    private enum Design {
+        static let pageWidth: CGFloat = 60
+        static let pageHeight: CGFloat = 85
+        static let sheetPadding: CGFloat = 3
+        static let halfWidth: CGFloat = 63
+        static let sheetHeight: CGFloat = 91
+        static let sheetWidth: CGFloat = 126
+        static let gridX: CGFloat = 26.5
+        static let gridY: CGFloat = 35.5
+        static let gridGap: CGFloat = 9
+        static let sheet1X: CGFloat = 24
+        static let sheet2X: CGFloat = 170
+        static let sheetY: CGFloat = 88
+        /// 对折后小册子停在场景中央偏右；翻开时整本左移，摊开的跨页正好居中。
+        static let foldedBookX: CGFloat = 97
+        static let foldedBookY: CGFloat = 79.5
+        static let sheetLabelY: CGFloat = 184
+        static let bookLabelY: CGFloat = 196
+        static let printerX: CGFloat = 60
+        static let printerY: CGFloat = 206
+        static let printerWidth: CGFloat = 200
+        static let printerHeight: CGFloat = 30
+        static let perspective: CGFloat = 0.4
     }
 
-    private var sheetOpacity: Double {
-        1 - ramp(BookletFoldTimeline.morphStart, BookletFoldTimeline.morphEnd)
+    /// 标签与打印机的出现时刻（秒），与画面节点对齐。
+    private enum Cue {
+        static let pdfTagIn: TimeInterval = 0.1
+        static let pdfTagInEnd: TimeInterval = 0.4
+        /// PDF 标签一直留到散页开始飞走：第 1 步的落定画面要靠它说明「这是原 PDF」。
+        static let pdfTagOut: TimeInterval = 1.95
+        static let pdfTagOutEnd: TimeInterval = 2.2
+        static let frontIn: TimeInterval = 3.4
+        static let frontInEnd: TimeInterval = 3.8
+        static let frontOut: TimeInterval = 4.7
+        static let frontOutEnd: TimeInterval = 5.15
+        static let backIn: TimeInterval = 5.25
+        static let backInEnd: TimeInterval = 5.5
+        /// 背面标签必须撑过「双面打印」的落定画面，否则停下的那一刻就没有「背面」二字。
+        static let backOut: TimeInterval = BookletFoldTimeline.duplexSettled + 0.05
+        static let backOutEnd: TimeInterval = backOut + 0.3
+        static let frontAgainIn: TimeInterval = 6.95
+        static let allOutEnd: TimeInterval = 7.5
+        static let printerInEnd: TimeInterval = 4.9
+        static let printerOut: TimeInterval = 7.0
     }
 
-    private var sheetScale: Double {
-        1 - 0.08 * ramp(BookletFoldTimeline.morphStart, BookletFoldTimeline.morphEnd)
+    /// 散页飞向槽位的先后次序（0-based）。
+    private static let flyOrder: [Int: Int] = [8: 0, 1: 1, 2: 2, 7: 3, 6: 4, 3: 5, 4: 6, 5: 7]
+
+    /// 印在纸背面的 4 页：落位后淡出，正面留下的是另外 4 页。
+    private static let hiddenPages: Set<Int> = [2, 7, 4, 5]
+
+    /// 重排后每页落在哪张纸的哪个槽位（设计稿坐标）。
+    private static let slotPositions: [Int: CGPoint] = [
+        8: CGPoint(x: Design.sheet1X + Design.sheetPadding, y: Design.sheetY + Design.sheetPadding),
+        1: CGPoint(x: Design.sheet1X + Design.halfWidth, y: Design.sheetY + Design.sheetPadding),
+        6: CGPoint(x: Design.sheet2X + Design.sheetPadding, y: Design.sheetY + Design.sheetPadding),
+        3: CGPoint(x: Design.sheet2X + Design.halfWidth, y: Design.sheetY + Design.sheetPadding),
+        2: CGPoint(x: Design.sheet1X + Design.halfWidth, y: Design.sheetY + Design.sheetPadding),
+        7: CGPoint(x: Design.sheet1X + Design.sheetPadding, y: Design.sheetY + Design.sheetPadding),
+        4: CGPoint(x: Design.sheet2X + Design.halfWidth, y: Design.sheetY + Design.sheetPadding),
+        5: CGPoint(x: Design.sheet2X + Design.sheetPadding, y: Design.sheetY + Design.sheetPadding),
+    ]
+
+    /// 两张 A4 正反两面的页码：第 1 张正面 [8|1]、背面 [2|7]，第 2 张正面 [6|3]、背面 [4|5]。
+    private static let sheetPages: [SheetPages] = [
+        SheetPages(frontLeft: 8, frontRight: 1, backLeft: 2, backRight: 7),
+        SheetPages(frontLeft: 6, frontRight: 3, backLeft: 4, backRight: 5),
+    ]
+
+    private struct SheetPages: Sendable {
+        let frontLeft: Int
+        let frontRight: Int
+        let backLeft: Int
+        let backRight: Int
     }
 
-    /// 成品先居中展示；翻开的过程中整本向右漂半页，让摊开的跨页正好居中。
-    private var bookDrift: CGFloat {
-        pageWidth / 2 * ramp(BookletFoldTimeline.openStart, BookletFoldTimeline.openEnd)
+    /// 小册子的 4 张纸页。折到右半后面的是左半的两张，所以 `side` 决定绕哪条边转。
+    private static let leaves: [Leaf] = [
+        Leaf(id: 0, side: .right, frontPage: 1, backPage: 2, frontInset: 0, backInset: 3),
+        Leaf(id: 1, side: .right, frontPage: 3, backPage: 4, frontInset: 0, backInset: 3),
+        Leaf(id: 2, side: .left, frontPage: 6, backPage: 5, frontInset: 3, backInset: 0),
+        Leaf(id: 3, side: .left, frontPage: 8, backPage: 7, frontInset: 3, backInset: 0),
+    ]
+
+    private struct Leaf: Identifiable {
+        let id: Int
+        let side: Side
+        let frontPage: Int
+        let backPage: Int
+        /// 页面在半张纸里的左边距：贴书脊的一侧不留白。
+        let frontInset: CGFloat
+        let backInset: CGFloat
+
+        enum Side { case left, right }
     }
 
-    private var bookOpacity: Double {
-        ramp(BookletFoldTimeline.morphEnd - 0.05, BookletFoldTimeline.morphEnd + 0.22)
-    }
+    // MARK: - 尺寸
 
-    private var bookScale: Double {
-        0.94 + 0.06 * ramp(BookletFoldTimeline.morphEnd - 0.05, BookletFoldTimeline.morphEnd + 0.22)
-    }
+    private var pageWidth: CGFloat { Design.pageWidth * scale }
+    private var pageHeight: CGFloat { Design.pageHeight * scale }
+    private var halfWidth: CGFloat { Design.halfWidth * scale }
+    private var sheetWidth: CGFloat { Design.sheetWidth * scale }
+    private var sheetHeight: CGFloat { Design.sheetHeight * scale }
+    private var sheetPadding: CGFloat { Design.sheetPadding * scale }
 
-    /// 订书钉从细到实地「咬」进书脊；两针错开一点，像真的按了两下。
-    private func stapleBar(start: TimeInterval, end: TimeInterval) -> some View {
-        let progress = ramp(start, end)
-        return Capsule(style: .continuous)
-            .fill(Color(white: 0.45))
-            .overlay {
-                Capsule(style: .continuous)
-                    .strokeBorder(Color.white.opacity(0.45), lineWidth: 0.4 * scale)
-            }
-            .frame(width: 2.6 * scale, height: 9 * scale)
-            .scaleEffect(0.55 + 0.45 * progress)
-            .opacity(progress)
-            .shadow(color: .black.opacity(0.22), radius: 0.5 * scale, y: 0.4 * scale)
-    }
+    private var now: TimeInterval { BookletFoldTimeline.clamp(time) }
 
-    /// 封面先微微掀起，再绕书脊（两张纸接缝处）向左翻 180°，
-    /// 露出背面的页 2。
-    private var coverOpenAngle: Double {
-        let lift = ramp(BookletFoldTimeline.openStart, BookletFoldTimeline.openStart + 0.5)
-        let swing = ramp(BookletFoldTimeline.openStart + 0.5, BookletFoldTimeline.openEnd)
-        return 9 * lift + 169 * swing
-    }
-
-    private var pageTwoChipOpacity: Double {
-        ramp(BookletFoldTimeline.openEnd - 0.15, BookletFoldTimeline.settleEnd - 0.05)
-    }
+    // MARK: - Body
 
     var body: some View {
-        ZStack {
-            sheet
-                .opacity(sheetOpacity)
-                .scaleEffect(sheetScale)
-
-            bookAssembly
-                .offset(x: bookDrift)
-        }
-        .frame(width: sceneWidth, height: sceneHeight)
-    }
-
-    private var bookAssembly: some View {
-        ZStack {
-            paperStack
-                .opacity(bookOpacity)
-                .scaleEffect(bookScale)
-
-            // 翻开封面后露出的右页（页 7）；闭合时被封面完全盖住。
-            pageCell(page: 7)
-                .frame(width: pageWidth, height: pageHeight)
-                .opacity(bookOpacity)
-
-            cover
-                .frame(width: pageWidth, height: pageHeight)
-                .rotation3DEffect(
-                    .degrees(-coverOpenAngle),
-                    axis: (x: 0, y: 1, z: 0),
-                    anchor: .leading,
-                    perspective: 0.4
-                )
-                .opacity(bookOpacity)
-                .scaleEffect(bookScale)
-
-            // 页 2 是封面纸背，自带角标会被镜像，等翻开落定后再叠一个正的。
-            PageNumberChip(number: 2, scale: scale)
-                .padding(2 * scale)
-                .frame(width: pageWidth, height: pageHeight, alignment: .bottomLeading)
-                .offset(x: -pageWidth)
-                .opacity(pageTwoChipOpacity)
-
-            staples
-                .offset(x: -pageWidth / 2)
-        }
-    }
-
-    /// 印刷阶段先铺一整张 A4 纸并画出中线，让「这是一张纸、要沿中线对折」
-    /// 先被看见；折叠开始后淡出，避免右侧留下一块空白纸面让人以为
-    /// 还有一页没翻过去。
-    private var sheet: some View {
         ZStack(alignment: .topLeading) {
-            sheetPaper
-
-            pageCell(page: 8, ink: leftInk)
-                .frame(width: cellWidth, height: cellHeight)
-                .offset(x: sheetPadding, y: sheetPadding)
-
-            foldableCell
-                .frame(width: cellWidth, height: cellHeight)
-                .rotation3DEffect(
-                    .degrees(-foldAngle),
-                    axis: (x: 0, y: 1, z: 0),
-                    anchor: .leading,
-                    perspective: 0.4
-                )
-                .offset(x: sheetPadding + cellWidth, y: sheetPadding)
-
-            // 中线要压在两页之上才看得见；翻折一开始就快速淡出，避免跟着
-            // 正在旋转的纸页一起「浮」在空中。
-            centerFoldLine
-                .frame(width: sheetWidth, height: pageHeight)
-                .opacity(foldLineOpacity)
+            printer
+            // 第 2 张先画：叠到第 1 张后面。
+            sheet(1)
+            sheet(0)
+            ForEach(1...SampleStory.pageCount, id: \.self) { loosePage($0) }
+            book
+            sheetLabels
+            bookLabel
+            pdfTag
         }
-        // 两个子视图都只有半张纸宽（另一半靠 offset 摆位），
-        // 用 leading 对齐才是从纸张左边开始铺，否则整张纸会被右移半格。
-        .frame(width: sheetWidth, height: pageHeight, alignment: .topLeading)
+        .frame(width: Self.designWidth * scale, height: Self.designHeight * scale, alignment: .topLeading)
+    }
+
+    // MARK: - 步骤 1 / 2 · 散页
+
+    /// 8 页先在网格里排好，再按重排后的次序飞进两张 A4 的正面槽位。
+    private func loosePage(_ page: Int) -> some View {
+        let appearStart = BookletFoldTimeline.pageAppearStart(page: page)
+        let appear = ease(appearStart, appearStart + BookletFoldTimeline.pageAppearDuration)
+        let flyStart = BookletFoldTimeline.flyStart(order: Self.flyOrder[page] ?? 0)
+        let fly = ease(flyStart, flyStart + BookletFoldTimeline.flyDuration)
+        let hiddenFadeStart = flyStart + BookletFoldTimeline.hiddenFadeDelay
+        let hidden = Self.hiddenPages.contains(page)
+            ? 1 - seg(hiddenFadeStart, hiddenFadeStart + BookletFoldTimeline.hiddenFadeDuration)
+            : 1
+        let gone = 1 - seg(BookletFoldTimeline.frontInkEnd, BookletFoldTimeline.loosePagesGoneEnd)
+        let grid = Self.gridPosition(page)
+        let slot = Self.slotPositions[page] ?? grid
+
+        return pageCell(page)
+            .frame(width: pageWidth, height: pageHeight)
+            .scaleEffect(0.6 + 0.4 * appear)
+            .opacity(appear * hidden * gone)
+            .offset(x: lerp(grid.x, slot.x, fly) * scale, y: lerp(grid.y, slot.y, fly) * scale)
+            .zIndex(Self.hiddenPages.contains(page) ? 0 : 1)
+    }
+
+    private static func gridPosition(_ page: Int) -> CGPoint {
+        let index = page - 1
+        return CGPoint(
+            x: Design.gridX + CGFloat(index % 4) * (Design.pageWidth + Design.gridGap),
+            y: Design.gridY + CGFloat(index / 4) * (Design.pageHeight + Design.gridGap)
+        )
+    }
+
+    // MARK: - 步骤 2 / 3 · 两张 A4
+
+    private func sheet(_ index: Int) -> some View {
+        let appear = ease(BookletFoldTimeline.imposeStart, BookletFoldTimeline.sheetsAppearEnd)
+        let merge = ease(BookletFoldTimeline.bindStart, BookletFoldTimeline.mergeEnd)
+        let toBackStart = BookletFoldTimeline.flipToBackStart + Double(index) * BookletFoldTimeline.flipStagger
+        let toFrontStart = BookletFoldTimeline.flipToFrontStart + Double(index) * BookletFoldTimeline.flipStagger
+        let toBack = ease(toBackStart, toBackStart + BookletFoldTimeline.flipDuration)
+        let toFront = ease(toFrontStart, toFrontStart + BookletFoldTimeline.flipDuration)
+        let angle = 180 * (toBack + toFront)
+        let showsFront = cos(angle * .pi / 180) > 0
+        let pages = Self.sheetPages[index]
+        let x = index == 0 ? Design.sheet1X : lerp(Design.sheet2X, Design.sheet1X, merge)
+
+        return ZStack(alignment: .topLeading) {
+            sheetFace(left: pages.frontLeft, right: pages.frontRight, front: true, index: index)
+                .opacity(showsFront ? appear : 0)
+            sheetFace(left: pages.backLeft, right: pages.backRight, front: false, index: index)
+                .scaleEffect(x: -1, y: 1)
+                .opacity(showsFront ? 0 : appear)
+        }
+        .frame(width: sheetWidth, height: sheetHeight, alignment: .topLeading)
+        .rotation3DEffect(
+            .degrees(angle),
+            axis: (x: 0, y: 1, z: 0),
+            anchor: .center,
+            perspective: Design.perspective
+        )
+        .offset(x: x * scale, y: Design.sheetY * scale)
+        .opacity(now < BookletFoldTimeline.mergeEnd ? 1 : 0)
+    }
+
+    /// 一张 A4 的一个面：两个槽位（虚线框 + 页面）与中线。
+    private func sheetFace(left: Int, right: Int, front: Bool, index: Int) -> some View {
+        let ink: Double
+        if front {
+            ink = seg(BookletFoldTimeline.frontInkStart, BookletFoldTimeline.frontInkEnd)
+        } else {
+            let start = BookletFoldTimeline.flipToBackStart
+                + Double(index) * BookletFoldTimeline.flipStagger
+                + BookletFoldTimeline.backInkDelay
+            ink = seg(start, start + BookletFoldTimeline.backInkDuration)
+        }
+
+        return ZStack(alignment: .topLeading) {
+            sheetPaper
+            slot(page: left, ink: ink, hint: front ? hintOpacity(left) : 1)
+                .offset(x: sheetPadding, y: sheetPadding)
+            slot(page: right, ink: ink, hint: front ? hintOpacity(right) : 1)
+                .offset(x: halfWidth, y: sheetPadding)
+            centerSeam
+        }
+        .frame(width: sheetWidth, height: sheetHeight, alignment: .topLeading)
+    }
+
+    /// 空槽位的虚线框：对应的页落位时消失。
+    private func hintOpacity(_ page: Int) -> Double {
+        let start = BookletFoldTimeline.flyStart(order: Self.flyOrder[page] ?? 0)
+            + BookletFoldTimeline.hintFadeDelay
+        return 1 - seg(start, start + BookletFoldTimeline.hintFadeDuration)
+    }
+
+    private func slot(page: Int, ink: Double, hint: Double) -> some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: 2.5 * scale, style: .continuous)
+                .strokeBorder(
+                    BookletMobileStyle.accent.opacity(0.35),
+                    style: StrokeStyle(lineWidth: scale, dash: [2.5 * scale, 2 * scale])
+                )
+                .overlay {
+                    Text("\(page)")
+                        .font(.system(size: 9 * scale, weight: .bold))
+                        .foregroundStyle(BookletMobileStyle.accent.opacity(0.38))
+                }
+                .opacity(hint)
+
+            pageCell(page, shadow: false)
+                .opacity(ink)
+        }
+        .frame(width: pageWidth, height: pageHeight)
     }
 
     private var sheetPaper: some View {
         RoundedRectangle(cornerRadius: 3 * scale, style: .continuous)
             .fill(Color.white)
-            .frame(width: sheetWidth, height: pageHeight)
             .overlay {
                 RoundedRectangle(cornerRadius: 3 * scale, style: .continuous)
-                    .strokeBorder(Color.black.opacity(0.16), lineWidth: 0.8 * scale)
+                    .strokeBorder(Color.black.opacity(0.16), lineWidth: 0.7 * scale)
             }
-            .shadow(color: .black.opacity(0.12), radius: 2 * scale, y: scale)
-            .opacity(sheetPaperOpacity)
+            .frame(width: sheetWidth, height: sheetHeight)
+            .shadow(color: .black.opacity(0.12), radius: 1.6 * scale, y: 0.8 * scale)
     }
 
-    private var sheetPaperOpacity: Double {
-        1 - ramp(BookletFoldTimeline.foldStart, BookletFoldTimeline.foldStart + 0.35)
+    /// 中线：告诉用户「这张纸要沿这里对折」。
+    private var centerSeam: some View {
+        Path { path in
+            path.move(to: CGPoint(x: sheetWidth / 2, y: 4 * scale))
+            path.addLine(to: CGPoint(x: sheetWidth / 2, y: sheetHeight - 4 * scale))
+        }
+        .stroke(
+            BookletMobileStyle.accent.opacity(0.55),
+            style: StrokeStyle(lineWidth: 1.2 * scale, dash: [3 * scale, 2.5 * scale])
+        )
+        .frame(width: sheetWidth, height: sheetHeight)
     }
 
-    private var foldLineOpacity: Double {
-        1 - ramp(BookletFoldTimeline.foldStart, BookletFoldTimeline.foldStart + 0.18)
-    }
+    private var sheetLabels: some View {
+        let front = seg(Cue.frontIn, Cue.frontInEnd) * (1 - seg(Cue.frontOut, Cue.frontOutEnd))
+            + seg(Cue.frontAgainIn, BookletFoldTimeline.bindStart)
+            * (1 - seg(BookletFoldTimeline.bindStart, Cue.allOutEnd))
+        let back = seg(Cue.backIn, Cue.backInEnd) * (1 - seg(Cue.backOut, Cue.backOutEnd))
 
-    private var centerFoldLine: some View {
-        GeometryReader { geometry in
-            Path { path in
-                path.move(to: CGPoint(x: geometry.size.width / 2, y: 5 * scale))
-                path.addLine(
-                    to: CGPoint(
-                        x: geometry.size.width / 2,
-                        y: geometry.size.height - 5 * scale
-                    )
+        return ZStack(alignment: .topLeading) {
+            ForEach(0..<2, id: \.self) { index in
+                ZStack {
+                    Text(BookletLocalization.string("Sheet %lld · front", index + 1))
+                        .opacity(front)
+                    Text(BookletLocalization.string("Sheet %lld · back", index + 1))
+                        .foregroundStyle(BookletMobileStyle.accent)
+                        .opacity(back)
+                }
+                .font(.system(size: 9 * scale, weight: .semibold))
+                .foregroundStyle(.secondary)
+                .frame(width: sheetWidth)
+                .offset(
+                    x: (index == 0 ? Design.sheet1X : Design.sheet2X) * scale,
+                    y: Design.sheetLabelY * scale
                 )
             }
-            .stroke(
-                BookletMobileStyle.accent.opacity(0.75),
-                style: StrokeStyle(lineWidth: 1.2 * scale, dash: [3 * scale, 2.5 * scale])
+        }
+    }
+
+    private var pdfTag: some View {
+        Text("PDF")
+            .font(.system(size: 8 * scale, weight: .bold))
+            .tracking(0.4 * scale)
+            .foregroundStyle(.white)
+            .padding(.horizontal, 6 * scale)
+            .frame(height: 15 * scale)
+            .background(
+                BookletMobileStyle.paperInk,
+                in: RoundedRectangle(cornerRadius: 4 * scale, style: .continuous)
             )
-        }
+            .offset(x: 26 * scale, y: 10 * scale)
+            .opacity(seg(Cue.pdfTagIn, Cue.pdfTagInEnd) * (1 - seg(Cue.pdfTagOut, Cue.pdfTagOutEnd)))
     }
 
-    /// 两页先后印到纸上，避免开场一秒多的空白等待。
-    private var leftInk: Double { ramp(0.2, 0.75) }
-    private var rightInk: Double { ramp(0.55, 1.1) }
+    // MARK: - 步骤 3 · 打印机
 
-    private var foldableCell: some View {
-        ZStack {
-            pageCell(page: 1, ink: rightInk)
-                .opacity(foldAngle < 90 ? 1 : 0)
-            // 页 1 的纸背是页 2（A4 背面右半幅），翻过去后正好朝上。
-            // 3D 旋转会把背面镜像显示，这里先水平翻转抵消。
-            backFace(page: 2)
-                .scaleEffect(x: -1, y: 1)
-                .opacity(foldAngle < 90 ? 0 : 1)
-        }
-        .shadow(color: .black.opacity(0.16), radius: 1.4 * scale, y: 0.7 * scale)
-    }
-
-    /// 成品书脊侧的纸堆厚度，翻开后成为右页下方的叠纸边。
-    private var paperStack: some View {
-        ZStack {
-            paperLayer.offset(x: 2.4 * scale, y: 1.6 * scale)
-            paperLayer.offset(x: 1.2 * scale, y: 0.8 * scale)
-        }
-    }
-
-    private var paperLayer: some View {
-        RoundedRectangle(cornerRadius: 3 * scale, style: .continuous)
-            .fill(Color.white)
-            .frame(width: pageWidth, height: pageHeight)
-            .overlay {
-                RoundedRectangle(cornerRadius: 3 * scale, style: .continuous)
-                    .strokeBorder(Color.black.opacity(0.12), lineWidth: 0.8 * scale)
+    /// 打印机只在「双面打印」这一步出现，「转换为 A4」时不出现。
+    private var printer: some View {
+        RoundedRectangle(cornerRadius: 7 * scale, style: .continuous)
+            .fill(
+                LinearGradient(
+                    colors: [deviceFillTop, deviceFillBottom],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+            )
+            .overlay(alignment: .top) {
+                RoundedRectangle(cornerRadius: 2.5 * scale, style: .continuous)
+                    .fill(deviceSlot)
+                    .frame(height: 5 * scale)
+                    .padding(.horizontal, 16 * scale)
+                    .padding(.top, 5 * scale)
             }
+            .overlay(alignment: .topTrailing) {
+                Circle()
+                    .fill(BookletMobileStyle.accent)
+                    .frame(width: 5 * scale, height: 5 * scale)
+                    .padding(.trailing, 12 * scale)
+                    .padding(.top, 15 * scale)
+                    .opacity(0.35 + 0.65 * abs(sin(now * 7)))
+            }
+            .overlay {
+                RoundedRectangle(cornerRadius: 7 * scale, style: .continuous)
+                    .strokeBorder(deviceEdge, lineWidth: 0.7 * scale)
+            }
+            .frame(width: Design.printerWidth * scale, height: Design.printerHeight * scale)
+            .shadow(color: .black.opacity(0.14), radius: 3 * scale, y: scale)
+            .offset(x: Design.printerX * scale, y: Design.printerY * scale)
+            .opacity(
+                seg(BookletFoldTimeline.duplexStart, Cue.printerInEnd)
+                    * (1 - seg(Cue.printerOut, BookletFoldTimeline.bindStart))
+            )
     }
 
-    private var cover: some View {
-        ZStack {
-            pageCell(page: 1)
-                .opacity(coverOpenAngle < 90 ? 1 : 0)
-            backFace(page: 2)
+    // MARK: - 步骤 4 · 小册子
+
+    /// 两张纸叠起来 → 对折 → 装订 → 从封面一路翻到封底。
+    private var book: some View {
+        let fold = ease(BookletFoldTimeline.foldStart, BookletFoldTimeline.foldEnd)
+        let turns = Self.leaves.map { leaf -> Double in
+            let range = BookletFoldTimeline.turnRange(leaf.id)
+            return ease(range.lowerBound, range.upperBound)
+        }
+        let bookScale = CGFloat(1 + 0.3 * fold)
+        // 合上时小册子占右半；翻开后跨页居中；全部翻完只剩封底，重新居中。
+        var left = lerp(Design.sheet1X, Design.foldedBookX - Design.halfWidth / 2 * bookScale, fold)
+        left = lerp(left, Design.foldedBookX, turns[0])
+        left = lerp(left, Design.foldedBookX + Design.halfWidth / 2 * bookScale, turns[3])
+        let top = lerp(Design.sheetY, Design.foldedBookY, fold)
+
+        return ZStack(alignment: .topLeading) {
+            ForEach(Self.leaves) { leaf in
+                leafView(leaf, fold: fold, turn: turns[leaf.id])
+            }
+            centerSeam
+                .opacity(1 - seg(BookletFoldTimeline.foldStart, BookletFoldTimeline.foldStart + 0.2))
+            staples
+        }
+        .frame(width: sheetWidth, height: sheetHeight, alignment: .topLeading)
+        .scaleEffect(bookScale)
+        .offset(x: left * scale, y: top * scale)
+        .opacity(now >= BookletFoldTimeline.mergeEnd ? 1 : 0)
+    }
+
+    private func leafView(_ leaf: Leaf, fold: Double, turn: Double) -> some View {
+        // 左半的两张绕书脊向右折到右半后面，右半的两张翻页时绕书脊向左翻。
+        let angle = -180 * ((leaf.side == .left ? fold : 0) + turn)
+        let showsFront = cos(angle * .pi / 180) > 0
+
+        return ZStack(alignment: .topLeading) {
+            leafFace(page: leaf.frontPage, inset: leaf.frontInset, spineOnLeading: leaf.side == .right)
+                .opacity(showsFront ? 1 : 0)
+            leafFace(page: leaf.backPage, inset: leaf.backInset, spineOnLeading: leaf.side == .left)
                 .scaleEffect(x: -1, y: 1)
-                .opacity(coverOpenAngle < 90 ? 0 : 1)
+                .opacity(showsFront ? 0 : 1)
         }
-        .shadow(color: .black.opacity(0.14), radius: 2.6 * scale, y: 1.3 * scale)
+        .frame(width: halfWidth, height: sheetHeight, alignment: .topLeading)
+        .rotation3DEffect(
+            .degrees(angle),
+            axis: (x: 0, y: 1, z: 0),
+            anchor: leaf.side == .right ? .leading : .trailing,
+            perspective: Design.perspective
+        )
+        .offset(x: (leaf.side == .right ? Design.halfWidth : 0) * scale, y: 0)
+        .zIndex(leafZIndex(leaf, fold: fold, turn: turn))
     }
 
+    /// 半张纸的一个面：纸 + 页面。
+    private func leafFace(page: Int, inset: CGFloat, spineOnLeading: Bool) -> some View {
+        ZStack(alignment: .topLeading) {
+            leafPaper(spineOnLeading: spineOnLeading)
+            pageCell(page, shadow: false)
+                .frame(width: pageWidth, height: pageHeight)
+                .offset(x: inset * scale, y: sheetPadding)
+        }
+        .frame(width: halfWidth, height: sheetHeight, alignment: .topLeading)
+    }
+
+    /// 书脊侧不出边线、也不圆角：摊开时两页要连成一张跨页。
+    private func leafPaper(spineOnLeading: Bool) -> some View {
+        let radius = 3 * scale
+        let shape = UnevenRoundedRectangle(
+            topLeadingRadius: spineOnLeading ? 0 : radius,
+            bottomLeadingRadius: spineOnLeading ? 0 : radius,
+            bottomTrailingRadius: spineOnLeading ? radius : 0,
+            topTrailingRadius: spineOnLeading ? 0 : radius,
+            style: .continuous
+        )
+        return shape
+            .fill(Color.white)
+            .overlay {
+                shape.strokeBorder(Color.black.opacity(0.16), lineWidth: 0.7 * scale)
+            }
+            .overlay(alignment: spineOnLeading ? .leading : .trailing) {
+                Color.white.frame(width: 1.2 * scale)
+            }
+            .frame(width: halfWidth, height: sheetHeight)
+            .shadow(color: .black.opacity(0.12), radius: 1.6 * scale, y: 0.8 * scale)
+    }
+
+    /// SwiftUI 没有真正的 3D 排序，用 zIndex 模拟纸页的上下关系：
+    /// 还在右边时自上而下 A>B>C>D；翻到左边后自上而下 D>C>B>A。
+    /// 正在翻的那张必须盖在两叠纸之上，否则会被下面那张切掉。
+    private func leafZIndex(_ leaf: Leaf, fold: Double, turn: Double) -> Double {
+        if turn > 0 && turn < 1 { return 10 }
+        switch leaf.id {
+        case 0: return lerp(0, -6, turn)
+        case 1: return lerp(-2, -4, turn)
+        case 2: return lerp(-2 - 2 * fold, -2, turn)
+        default: return lerp(-6 * fold, 0, turn)
+        }
+    }
     private var staples: some View {
-        let start = BookletFoldTimeline.stapleStart
-        let end = BookletFoldTimeline.stapleEnd
-        return VStack(spacing: pageHeight * 0.5) {
-            stapleBar(start: start, end: start + (end - start) * 0.55)
-            stapleBar(start: start + (end - start) * 0.45, end: end)
+        let progress = seg(BookletFoldTimeline.stapleStart, BookletFoldTimeline.stapleEnd)
+        return ZStack(alignment: .topLeading) {
+            stapleBar
+                .frame(width: 2.8 * scale, height: 12 * scale)
+                .offset(x: (Design.halfWidth - 1.4) * scale, y: 20 * scale)
+            stapleBar
+                .frame(width: 2.8 * scale, height: 12 * scale)
+                .offset(x: (Design.halfWidth - 1.4) * scale, y: 59 * scale)
         }
+        .frame(width: sheetWidth, height: sheetHeight, alignment: .topLeading)
+        .opacity(progress)
+        .zIndex(5)
     }
 
-    /// `ink` 让印刷阶段的纸页内容淡入：纸本身已经在 `sheetPaper` 上，
-    /// 这里淡入的是墨迹、描边与页码角标。
-    private func pageCell(page: Int, ink: Double = 1) -> some View {
+    private var stapleBar: some View {
+        RoundedRectangle(cornerRadius: 1.2 * scale, style: .continuous)
+            .fill(Color(white: 0.56))
+            .shadow(color: .black.opacity(0.25), radius: scale, y: 0.5 * scale)
+    }
+
+    /// 翻到哪一跨页，标签就写哪一页。
+    private var bookLabel: some View {
+        Text(spreadLabel)
+            .font(.system(size: 9 * scale, weight: .semibold))
+            .foregroundStyle(BookletMobileStyle.accent)
+            .frame(width: Self.designWidth * scale)
+            .offset(x: 0, y: Design.bookLabelY * scale)
+            .opacity(
+                seg(
+                    BookletFoldTimeline.stapleStart + 0.15,
+                    BookletFoldTimeline.stapleEnd + 0.2
+                )
+            )
+    }
+
+    private var spreadLabel: String {
+        for index in stride(from: Self.leaves.count - 1, through: 0, by: -1) {
+            let start = BookletFoldTimeline.turnRange(index).lowerBound + 0.3
+            guard now >= start else { continue }
+            if index == Self.leaves.count - 1 {
+                return BookletLocalization.string("Page %lld · back cover", SampleStory.pageCount)
+            }
+            return BookletLocalization.string("Pages %lld–%lld", index * 2 + 2, index * 2 + 3)
+        }
+        return BookletLocalization.string("Booklet · cover")
+    }
+
+    // MARK: - 纸页
+
+    private func pageCell(_ page: Int, shadow: Bool = true) -> some View {
         ZStack {
             Color.white
             if let image = images[page] {
@@ -424,41 +682,74 @@ struct BookletFoldScene: View {
                     .scaledToFill()
             }
         }
-        .clipShape(RoundedRectangle(cornerRadius: 3 * scale, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: 2.5 * scale, style: .continuous))
         .overlay {
-            RoundedRectangle(cornerRadius: 3 * scale, style: .continuous)
-                .strokeBorder(Color.black.opacity(0.16), lineWidth: 0.8 * scale)
+            RoundedRectangle(cornerRadius: 2.5 * scale, style: .continuous)
+                .strokeBorder(Color.black.opacity(0.16), lineWidth: 0.6 * scale)
         }
         .overlay(alignment: .bottomTrailing) {
             PageNumberChip(number: page, scale: scale)
                 .padding(2 * scale)
         }
-        .shadow(color: .black.opacity(0.12), radius: 2 * scale, y: scale)
-        .opacity(ink)
+        .shadow(color: .black.opacity(shadow ? 0.12 : 0), radius: 2 * scale, y: scale)
     }
 
-    /// 纸背不带页码角标——翻面后角标会被镜像。
-    private func backFace(page: Int) -> some View {
-        ZStack {
-            Color.white
-            if let image = images[page] {
-                Image(uiImage: image)
-                    .resizable()
-                    .scaledToFill()
-            }
-        }
-        .clipShape(RoundedRectangle(cornerRadius: 3 * scale, style: .continuous))
-        .overlay {
-            RoundedRectangle(cornerRadius: 3 * scale, style: .continuous)
-                .strokeBorder(Color.black.opacity(0.16), lineWidth: 0.8 * scale)
-        }
-    }
+    // MARK: - 时间与插值
 
-    private func ramp(_ start: TimeInterval, _ end: TimeInterval) -> Double {
-        let now = BookletFoldTimeline.clamp(time)
+    /// 线性进度：0 起步，到 `end` 封顶。
+    private func seg(_ start: TimeInterval, _ end: TimeInterval) -> Double {
         guard end > start else { return now >= end ? 1 : 0 }
-        let progress = min(max((now - start) / (end - start), 0), 1)
-        return progress * progress * (3 - 2 * progress)
+        return min(max((now - start) / (end - start), 0), 1)
+    }
+
+    /// 与原型一致的 easeInOutCubic。
+    private func ease(_ start: TimeInterval, _ end: TimeInterval) -> Double {
+        let progress = seg(start, end)
+        return progress < 0.5
+            ? 4 * progress * progress * progress
+            : 1 - pow(-2 * progress + 2, 3) / 2
+    }
+
+    private func lerp(_ from: CGFloat, _ to: CGFloat, _ progress: Double) -> CGFloat {
+        from + (to - from) * CGFloat(progress)
+    }
+
+    private func lerp(_ from: Double, _ to: Double, _ progress: Double) -> Double {
+        from + (to - from) * progress
+    }
+
+    // MARK: - 设备配色
+
+    private var deviceFillTop: Color {
+        Color(uiColor: UIColor { traits in
+            traits.userInterfaceStyle == .dark
+                ? UIColor(white: 0.28, alpha: 1)
+                : UIColor(red: 0.914, green: 0.914, blue: 0.925, alpha: 1)
+        })
+    }
+
+    private var deviceFillBottom: Color {
+        Color(uiColor: UIColor { traits in
+            traits.userInterfaceStyle == .dark
+                ? UIColor(white: 0.2, alpha: 1)
+                : UIColor(red: 0.824, green: 0.824, blue: 0.847, alpha: 1)
+        })
+    }
+
+    private var deviceSlot: Color {
+        Color(uiColor: UIColor { traits in
+            traits.userInterfaceStyle == .dark
+                ? UIColor(white: 0.42, alpha: 1)
+                : UIColor(white: 0.56, alpha: 1)
+        })
+    }
+
+    private var deviceEdge: Color {
+        Color(uiColor: UIColor { traits in
+            traits.userInterfaceStyle == .dark
+                ? UIColor.white.withAlphaComponent(0.14)
+                : UIColor.black.withAlphaComponent(0.14)
+        })
     }
 }
 #endif

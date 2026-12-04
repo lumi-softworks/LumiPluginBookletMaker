@@ -8,22 +8,23 @@ import XCTest
 /// 可点，不能被卡片主体的点击吞掉；点示意图本身则进入工具页。
 ///
 /// 折叠演示原先是一个停不下来的循环，且超过一半时间里标签高亮的是
-/// 「装订」——画面已经在翻开封面、露出 2/7 跨页，用户因此反馈看不明白。
-/// 这里的用例逐条守住改后的行为：步骤可点、播完停在结论帧、可暂停。
+/// 「装订」——画面却已经在翻开封面，用户因此反馈看不明白。这里的用例
+/// 逐条守住改后的行为：四步与首页卡片一一对应、步骤可点、播完停在封底、
+/// 可暂停。
 final class BookletMakerMobileWelcomeIllustrationUITests: BookletMakerMobileUITestCase {
 
-    /// 演示播完后的说明文案（第四步「翻开」）。
-    private static let finalCaption = "Open the cover: pages 2 and 7 now sit side by side."
+    /// 演示播完后的说明文案（第四步「对折装订」）。
+    private static let finalCaption = "Stack the two sheets, fold and staple. Flip through it: pages 1 to 8 read in order."
 
     /// 四个步骤的序号、说明文案与播完后的播放键标题（英文源语言）。
     ///
     /// 最后一步的落定画面就是整段演示的结尾，所以播放键是「重播」；
     /// 其余三步停在半路，播放键是「播放」。
     private static let steps: [(number: Int, caption: String, settledTitle: String)] = [
-        (1, "Print both sides. Page 8 and page 1 share the front of one sheet.", "Play"),
-        (2, "Fold the sheet in half along the center line.", "Play"),
-        (3, "Staple the folded edge. It becomes the spine.", "Play"),
-        (4, "Open the cover: pages 2 and 7 now sit side by side.", "Replay"),
+        (1, "The original PDF has 8 pages, in order from page 1 to page 8.", "Play"),
+        (2, "Reorder the 8 pages onto 2 A4 sheets: sheet 1 front has pages 8 and 1, sheet 2 front has pages 6 and 3.", "Play"),
+        (3, "Print the backs too: sheet 1 back has pages 2 and 7, sheet 2 back has pages 4 and 5.", "Play"),
+        (4, "Stack the two sheets, fold and staple. Flip through it: pages 1 to 8 read in order.", "Replay"),
     ]
 
     override func setUpWithError() throws {
@@ -54,22 +55,23 @@ final class BookletMakerMobileWelcomeIllustrationUITests: BookletMakerMobileUITe
         )
     }
 
-    /// 演示自动播一遍后停在 2/7 跨页上，不再循环。
+    /// 演示自动播一遍后停在封底上，不再循环。
     ///
-    /// 循环会在用户读完之前把画面重置回起点；跨页是唯一能说明「为什么
-    /// 要重排页序」的一帧，必须停住。
-    func testShowcaseStopsOnTheFinalSpreadInsteadOfLooping() {
+    /// 循环会在用户读完之前把画面重置回起点；从封面一路翻到封底是唯一能
+    /// 说明「为什么页序要这样重排」的过程，播完必须停住。
+    func testShowcaseStopsOnTheBackCoverInsteadOfLooping() throws {
+        try skipIfReduceMotion()
         openShowcase()
 
         XCTAssertTrue(
-            waitForPlayPauseTitle("Replay", timeout: 20),
+            waitForPlayPauseTitle("Replay", timeout: 25),
             "演示没有播完。\(app.debugDescription)"
         )
         XCTAssertTrue(
             waitForStageCaption(Self.finalCaption, timeout: 5),
-            "播完后应停在「翻开」这一步。\(app.debugDescription)"
+            "播完后应停在「对折装订」这一步。\(app.debugDescription)"
         )
-        assertStageHolds(named: "showcase-final-spread")
+        assertStageHolds(named: "showcase-final-back-cover")
     }
 
     /// 点某个步骤只播这一步，并停在它的落定画面上。
@@ -77,7 +79,8 @@ final class BookletMakerMobileWelcomeIllustrationUITests: BookletMakerMobileUITe
     /// 「停在落定画面」是这次修复的核心：原先标签与画面各算各的时间，
     /// 点「对折」后高亮会跳到「装订」。四个步骤逐一验证，顺带把每一步
     /// 的画面留成附件，供人工核对。
-    func testEachStepPlaysOnlyItselfAndHolds() {
+    func testEachStepPlaysOnlyItselfAndHolds() throws {
+        try skipIfReduceMotion()
         openShowcase()
         // 先暂停自动播放，避免它盖过「点步骤只播这一步」的断言。
         XCTAssertTrue(
@@ -90,34 +93,45 @@ final class BookletMakerMobileWelcomeIllustrationUITests: BookletMakerMobileUITe
             "暂停后播放键应变成「播放」。\(app.debugDescription)"
         )
 
+        var previous: XCUIScreenshot?
         for step in Self.steps {
             let chip = element("booklet.showcase.step.\(step.number)")
             chip.tap()
 
-            // 单步时长不到两秒，XCUITest 取一次快照就可能错过「播放中」这个
-            // 中间态，所以直接等它播完，再断言落定状态。
-            Thread.sleep(forTimeInterval: 3.0)
-
-            XCTAssertEqual(
-                element("booklet.showcase.playPause").label,
-                step.settledTitle,
+            XCTAssertTrue(
+                waitForPlayPauseTitle("Pause", timeout: 5),
+                "点第 \(step.number) 步后应开始播放这一步。\(app.debugDescription)"
+            )
+            XCTAssertTrue(
+                waitForPlayPauseTitle(step.settledTitle, timeout: 12),
                 "第 \(step.number) 步应只播这一步就停，不能一路播到结尾。\(app.debugDescription)"
             )
-            XCTAssertEqual(
-                element("booklet.showcase.stage").label,
-                step.caption,
+            XCTAssertTrue(
+                waitForStageCaption(step.caption, timeout: 5),
                 "第 \(step.number) 步播完后说明文字不对。\(app.debugDescription)"
             )
             XCTAssertTrue(
                 chip.isSelected,
                 "第 \(step.number) 步播完后高亮的仍是别的步骤。\(app.debugDescription)"
             )
-            assertStageHolds(named: "showcase-step-\(step.number)")
+            let settled = assertStageHolds(named: "showcase-step-\(step.number)")
+
+            // 每一步的落定画面必须和上一步不同。第 3 步曾经停在翻回正面之后，
+            // 画面与第 2 步一模一样、说明却在讲背面，用户因此反馈看不明白。
+            if let previous {
+                XCTAssertNotEqual(
+                    previous.pngRepresentation,
+                    settled.pngRepresentation,
+                    "第 \(step.number) 步的落定画面与上一步完全相同，等于没讲新东西。"
+                )
+            }
+            previous = settled
         }
     }
 
     /// 暂停键能把画面定住，再点继续播放。
-    func testPlayPauseButtonFreezesAndResumes() {
+    func testPlayPauseButtonFreezesAndResumes() throws {
+        try skipIfReduceMotion()
         openShowcase()
         let stage = element("booklet.showcase.stage")
 
@@ -209,6 +223,15 @@ final class BookletMakerMobileWelcomeIllustrationUITests: BookletMakerMobileUITe
 
     // MARK: - Helpers
 
+    /// 开了「减弱动态效果」时演示不自动播放、也没有播放键，依赖播放的用例
+    /// 断言不到东西，由 ``testReduceMotionShowsStaticStepsWithoutPlayButton`` 接手。
+    private func skipIfReduceMotion() throws {
+        try XCTSkipIf(
+            UIAccessibility.isReduceMotionEnabled,
+            "已开启「减弱动态效果」，演示不播放"
+        )
+    }
+
     private func openShowcase() {
         let open = element("welcome.bookletShowcase")
         XCTAssertTrue(open.waitForExistence(timeout: 10), app.debugDescription)
@@ -236,7 +259,8 @@ final class BookletMakerMobileWelcomeIllustrationUITests: BookletMakerMobileUITe
     }
 
     /// 断言画面已经定住：隔一段时间再截一次，像素必须完全一致。
-    private func assertStageHolds(named name: String) {
+    @discardableResult
+    private func assertStageHolds(named name: String) -> XCUIScreenshot {
         let stage = element("booklet.showcase.stage")
         let settled = stage.screenshot()
         Thread.sleep(forTimeInterval: 1.5)
@@ -247,6 +271,7 @@ final class BookletMakerMobileWelcomeIllustrationUITests: BookletMakerMobileUITe
         )
         keep(settled, named: name)
         keep(XCUIScreen.main.screenshot(), named: "\(name)-screen")
+        return settled
     }
 
     private func keep(_ screenshot: XCUIScreenshot, named name: String) {

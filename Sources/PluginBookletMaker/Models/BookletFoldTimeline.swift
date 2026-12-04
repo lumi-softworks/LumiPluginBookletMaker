@@ -4,103 +4,162 @@ import Foundation
 
 /// 折叠演示的时间轴。
 ///
-/// 步骤标签与画面共用这一份常量。标签与画面各算各的时间，正是用户反馈
-/// 「看不明白」的直接原因——画面已经在翻开封面，标签还停在「装订」，
-/// 而整段演示里最关键的一拍（2/7 跨页）根本没有对应步骤。
+/// 演示与首页卡片上的四步一一对应：原 PDF → 转换为 A4 → 双面打印 → 对折装订。
+/// 步骤边界就是画面上真正发生切换的时刻，标签与画面因此不会各说各话。
+/// 时间单位为秒；演示只播一遍并停在结尾，不循环。
 enum BookletFoldTimeline {
 
-    /// 空白 A4 上依次印出页 8 与页 1。
-    static let printEnd: TimeInterval = 1.2
-    /// 右半幅绕中线翻到左半幅上。
-    static let foldStart: TimeInterval = 1.2
-    static let foldEnd: TimeInterval = 2.4
-    /// 折好的纸张收成一本小册子。
-    static let morphStart: TimeInterval = 2.9
-    static let morphEnd: TimeInterval = 3.22
-    /// 两颗订书钉咬进书脊。
-    static let stapleStart: TimeInterval = 3.5
-    static let stapleEnd: TimeInterval = 4.05
-    /// 封面绕书脊翻开，露出 2/7 跨页。
-    static let openStart: TimeInterval = 4.4
-    static let openEnd: TimeInterval = 5.9
-    /// 翻开落定，页 2 的角标补上。
-    static let settleEnd: TimeInterval = 6.2
+    // MARK: 步骤 1 · 原 PDF
 
-    /// 演示总长。播完停在跨页上不再循环：循环会在用户读完之前把画面
-    /// 重置回起点，而跨页正是唯一能说明「为什么要重排页序」的一帧。
-    static var length: TimeInterval { settleEnd }
+    /// 8 页依次出现在 4×2 网格里。
+    static let firstPageAppearStart: TimeInterval = 0.12
+    static let pageAppearStagger: TimeInterval = 0.13
+    static let pageAppearDuration: TimeInterval = 0.36
 
-    /// 把任意时间夹到演示区间内。
+    // MARK: 步骤 2 · 转换为 A4
+
+    /// 两张空白 A4 淡入，8 页按重排后的次序飞进正面槽位。
+    static let imposeStart: TimeInterval = 1.8
+    static let sheetsAppearEnd: TimeInterval = 2.15
+    static let firstFlyStart: TimeInterval = 2.1
+    static let flyStagger: TimeInterval = 0.2
+    static let flyDuration: TimeInterval = 0.7
+
+    /// 落在背面的 4 页在落位时淡出——它们印在纸的另一面。
+    static let hiddenFadeDelay: TimeInterval = 0.3
+    static let hiddenFadeDuration: TimeInterval = 0.4
+
+    /// 空槽位的虚线框在对应的页落位时消失。
+    static let hintFadeDelay: TimeInterval = 0.4
+    static let hintFadeDuration: TimeInterval = 0.3
+
+    /// 翻面之前，纸张正面换成自己的墨迹，散页同时淡出。
+    static let frontInkStart: TimeInterval = 4.42
+    static let frontInkEnd: TimeInterval = 4.6
+    static let loosePagesGoneEnd: TimeInterval = 4.85
+
+    // MARK: 步骤 3 · 双面打印
+
+    static let duplexStart: TimeInterval = 4.6
+    static let flipToBackStart: TimeInterval = 4.7
+    static let flipToFrontStart: TimeInterval = 6.2
+    static let flipStagger: TimeInterval = 0.15
+    static let flipDuration: TimeInterval = 0.7
+    static let backInkDelay: TimeInterval = 0.05
+    static let backInkDuration: TimeInterval = 0.6
+
+    /// 「双面打印」的落定时刻：两张纸都已翻到背面、打印机还在。
+    ///
+    /// 这一步的区间末尾纸已经翻回正面，画面与「转换为 A4」一模一样，说明文字
+    /// 却在讲背面——用户看了只会更困惑。所以点这一步时停在背面，翻回正面留给
+    /// 继续播放。
+    static let duplexSettled: TimeInterval = 6.1
+
+    // MARK: 步骤 4 · 对折装订
+
+    static let bindStart: TimeInterval = 7.2
+    /// 两张纸叠到同一位置，随后换成由 4 张纸页组成的小册子。
+    static let mergeEnd: TimeInterval = 7.7
+    static let foldStart: TimeInterval = 7.9
+    static let foldEnd: TimeInterval = 8.8
+    static let stapleStart: TimeInterval = 8.85
+    static let stapleEnd: TimeInterval = 9.2
+
+    /// 装订完成后依次翻 4 张纸页，从封面一路翻到封底。
+    static let firstTurnStart: TimeInterval = 9.35
+    static let turnStagger: TimeInterval = 1.0
+    static let turnDuration: TimeInterval = 0.6
+
+    /// 演示总长：最后一张纸页翻完，露出封底。
+    static let length: TimeInterval = 13.2
+
     static func clamp(_ time: TimeInterval) -> TimeInterval {
         min(max(time, 0), length)
+    }
+
+    /// 第 `page` 页（1-based）出现在网格里的起始时间。
+    static func pageAppearStart(page: Int) -> TimeInterval {
+        firstPageAppearStart + Double(page - 1) * pageAppearStagger
+    }
+
+    /// 重排后第 `order` 个出发的页（0-based）开始飞向槽位的时间。
+    static func flyStart(order: Int) -> TimeInterval {
+        firstFlyStart + Double(order) * flyStagger
+    }
+
+    /// 第 `index` 次翻页（0-based）的起止时间。
+    static func turnRange(_ index: Int) -> Range<TimeInterval> {
+        let start = firstTurnStart + Double(index) * turnStagger
+        return start ..< (start + turnDuration)
     }
 }
 
 // MARK: - Fold Showcase Phase
 
-/// 折叠演示的四个步骤，与画面时间轴一一对应。
+/// 演示的四个步骤，与首页卡片上的四步一一对应。
 enum BookletFoldPhase: Int, CaseIterable, Identifiable, Sendable {
-    case print
-    case fold
-    case staple
-    case open
+    /// 原 PDF：8 页散页。
+    case source
+    /// 转换为 A4：重排到两张 A4 的正面。
+    case impose
+    /// 双面打印：翻到背面再翻回来。
+    case duplex
+    /// 对折装订：折叠、装订，然后从第 1 页翻到第 8 页。
+    case bind
 
     var id: Int { rawValue }
 
-    /// 1-based 步骤序号，界面上显示在步骤标签里。
     var stepNumber: Int { rawValue + 1 }
 
-    /// 本步骤占用的时间段；首尾相接，不留空隙。
     var range: Range<TimeInterval> {
         switch self {
-        case .print:
-            return 0 ..< BookletFoldTimeline.foldStart
-        case .fold:
-            return BookletFoldTimeline.foldStart ..< BookletFoldTimeline.stapleStart
-        case .staple:
-            return BookletFoldTimeline.stapleStart ..< BookletFoldTimeline.openStart
-        case .open:
-            return BookletFoldTimeline.openStart ..< BookletFoldTimeline.length
+        case .source: return 0 ..< BookletFoldTimeline.imposeStart
+        case .impose: return BookletFoldTimeline.imposeStart ..< BookletFoldTimeline.duplexStart
+        case .duplex: return BookletFoldTimeline.duplexStart ..< BookletFoldTimeline.bindStart
+        case .bind: return BookletFoldTimeline.bindStart ..< BookletFoldTimeline.length
         }
     }
 
     var start: TimeInterval { range.lowerBound }
 
-    /// 本步骤的落定画面：点一下步骤就停在这里。
     var end: TimeInterval { range.upperBound }
 
-    /// 点步骤时停在这里：比区间右端早一帧。
+    /// 这一步的落定画面：点这一步时动画停在哪里。
     ///
-    /// 区间是左闭右开的，若正好停在右端，高亮会跳到下一步——用户点了
-    /// 「对折」，看到的却是「装订」被选中。
-    var settledTime: TimeInterval { max(start, end - 0.001) }
-
-    /// 任意时间落在哪个步骤。区间左闭右开，恰好落在步骤末尾时归下一步。
-    static func at(_ time: TimeInterval) -> BookletFoldPhase {
-        let clamped = BookletFoldTimeline.clamp(time)
-        return allCases.last { clamped >= $0.start } ?? .print
-    }
-
-    var titleKey: String {
+    /// 默认停在区间右端之内，标签与说明仍属于这一步；「双面打印」例外，见
+    /// ``BookletFoldTimeline/duplexSettled``。
+    var settledTime: TimeInterval {
         switch self {
-        case .print: return "Print"
-        case .fold: return "Fold in half"
-        case .staple: return "Staple"
-        case .open: return "Open"
+        case .duplex: return BookletFoldTimeline.duplexSettled
+        case .source, .impose, .bind: return max(start, end - 0.001)
         }
     }
 
-    /// 步骤说明：直接说出画面上正在发生什么，以及页码为什么这样排。
+    static func at(_ time: TimeInterval) -> BookletFoldPhase {
+        let clamped = BookletFoldTimeline.clamp(time)
+        return allCases.last { clamped >= $0.start } ?? .source
+    }
+
+    /// 与首页卡片共用同一组标题，动效与静态示意图因此对得上。
+    var titleKey: String {
+        switch self {
+        case .source: return "PDF"
+        case .impose: return "To A4"
+        case .duplex: return "Duplex"
+        case .bind: return "Fold"
+        }
+    }
+
     var captionKey: String {
         switch self {
-        case .print:
-            return "Print both sides. Page 8 and page 1 share the front of one sheet."
-        case .fold:
-            return "Fold the sheet in half along the center line."
-        case .staple:
-            return "Staple the folded edge. It becomes the spine."
-        case .open:
-            return "Open the cover: pages 2 and 7 now sit side by side."
+        case .source:
+            return "The original PDF has 8 pages, in order from page 1 to page 8."
+        case .impose:
+            return "Reorder the 8 pages onto 2 A4 sheets: sheet 1 front has pages 8 and 1, sheet 2 front has pages 6 and 3."
+        case .duplex:
+            return "Print the backs too: sheet 1 back has pages 2 and 7, sheet 2 back has pages 4 and 5."
+        case .bind:
+            return "Stack the two sheets, fold and staple. Flip through it: pages 1 to 8 read in order."
         }
     }
 }
