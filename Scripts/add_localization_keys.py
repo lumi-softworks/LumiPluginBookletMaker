@@ -33,7 +33,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "Resources" / "Localizable.xcstrings"
-LOCALES = ["en", "zh-Hans", "zh-Hant", "zh-HK", "zh-TW"]
+# 目录里实际随包分发的全部语言。原先只列了 5 个，重新渲染时会把其余
+# 15 种语言的译文整段丢掉，因此必须与目录保持一致。
+LOCALES = [
+    "en", "zh-Hans", "zh-Hant", "zh-HK", "zh-TW",
+    "ja", "ko", "de", "fr", "es",
+    "it", "pt-BR", "ru", "ar", "tr",
+    "nl", "pl", "vi", "th", "id",
+]
 
 SORT_HELPER = """
 import Foundation
