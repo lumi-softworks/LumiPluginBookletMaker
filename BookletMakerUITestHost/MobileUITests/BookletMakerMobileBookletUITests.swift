@@ -1,11 +1,12 @@
 import XCTest
 
-/// 小册子（Booklet）工具在移动端的六步向导。
+/// 小册子（Booklet）工具在移动端的七步向导。
 ///
-/// 移动端是「拼版预览 → 纸张与版式 → 总览 → 导出」的六步向导，阶段由
-/// 底部「上一步 / 下一步」线性推进，每一屏只回答一件事（产品原型
-/// `03-print-layout` … `07-export-booklet`）。因此这里覆盖的是：阶段推进、
-/// 每张纸的正反面切换、参数面板的绑定与门控、拼版页序正确性。
+/// 移动端是「版式 → 拼版预览 → 纸张与选项 → 总览 → 导出」的七步向导，阶段由
+/// 底部「上一步 / 下一步」线性推进，每一屏只回答一件事。版式单独成一步并配
+/// 效果图，因为它是唯一会改变页序的选择，埋在参数面板里用户看不出差别。
+/// 因此这里覆盖的是：阶段推进、版式卡片、每张纸的正反面切换、参数面板的
+/// 绑定与门控、拼版页序正确性。
 final class BookletMakerMobileBookletUITests: BookletMakerMobileUITestCase {
 
     override func setUpWithError() throws {
@@ -14,7 +15,7 @@ final class BookletMakerMobileBookletUITests: BookletMakerMobileUITestCase {
         openSampleDocument(tool: "booklet")
     }
 
-    /// 六步向导的阶段标题随步骤线性变化。
+    /// 七步向导的阶段标题随步骤线性变化。
     ///
     /// 回归重点：阶段曾被换成「顶部一排标签页 + 两列缩略图网格」，
     /// 与产品原型的逐屏向导完全不符。这里断言阶段标题，确保线性推进结构
@@ -22,19 +23,52 @@ final class BookletMakerMobileBookletUITests: BookletMakerMobileUITestCase {
     func testStageTitleAdvancesWithEachStep() {
         let stageTitle = element("booklet.stageTitle")
         XCTAssertTrue(stageTitle.waitForExistence(timeout: 20), app.debugDescription)
-        XCTAssertEqual(text(of: stageTitle), "Print Layout")
+        XCTAssertEqual(text(of: stageTitle), "Layout")
 
         let next = app.buttons["booklet.stepNext"]
         XCTAssertTrue(next.waitForExistence(timeout: 10), "缺少底部「下一步」按钮")
 
         next.tap()
-        XCTAssertEqual(waitForText(of: stageTitle, toBe: "Paper and Layout"), "Paper and Layout")
+        XCTAssertEqual(waitForText(of: stageTitle, toBe: "Print Layout"), "Print Layout")
+
+        next.tap()
+        XCTAssertEqual(waitForText(of: stageTitle, toBe: "Paper and Options"), "Paper and Options")
 
         next.tap()
         XCTAssertEqual(waitForText(of: stageTitle, toBe: "Review"), "Review")
 
         next.tap()
         XCTAssertEqual(waitForText(of: stageTitle, toBe: "Export"), "Export")
+    }
+
+    /// 版式步骤给出三张带效果图的可选卡片，选中即生效。
+    ///
+    /// 回归重点：版式原先是参数面板里的一个菜单 Picker，用户看不到三种版式
+    /// 各自印出来是什么效果，于是只能盲选。这里断言三张卡片都在、默认选中
+    /// 折叠版式、点另一张后选中态跟着走，并留下截图供人工核对效果图。
+    func testLayoutStepOffersThreeIllustratedChoices() {
+        let fold = element("layout.option.bookletFold")
+        let sectioned = element("layout.option.signatureFold")
+        let simplePair = element("layout.option.simplePair")
+
+        XCTAssertTrue(scrollTo("layout.option.bookletFold"), "缺少折叠版式卡片。\(app.debugDescription)")
+        XCTAssertTrue(sectioned.exists, "缺少分册版式卡片。\(app.debugDescription)")
+        XCTAssertTrue(simplePair.exists, "缺少简单并排卡片。\(app.debugDescription)")
+        XCTAssertTrue(fold.isSelected, "默认应选中折叠版式。\(app.debugDescription)")
+        keep(app.screenshot(), named: "layout-step-default")
+
+        sectioned.tap()
+        XCTAssertTrue(
+            waitForSelection(of: sectioned),
+            "点分册版式后选中态没有跟上。\(app.debugDescription)"
+        )
+        XCTAssertFalse(fold.isSelected, "旧版式不应继续处于选中态。\(app.debugDescription)")
+        // 分册版式才需要「每册页数」，它跟着版式一起搬到了这一步。
+        XCTAssertTrue(
+            scrollTo("layout.signaturePages"),
+            "分册版式应提供「每册页数」选择器。\(app.debugDescription)"
+        )
+        keep(app.screenshot(), named: "layout-step-sectioned")
     }
 
     /// 每张物理纸都能切到背面。
@@ -47,6 +81,7 @@ final class BookletMakerMobileBookletUITests: BookletMakerMobileUITestCase {
         // 第 1 张纸在首屏，用 `scrollTo` 确认可点；第 2 张纸在下方，
         // 只断言存在 —— 它的可点性由纵向滚动负责，测试里强行把它滚进来
         // 会与滚动容器的方向判定打架，反而变得不稳定。
+        element("booklet.stepNext").tap()  // 版式 → 拼版预览
         XCTAssertTrue(
             scrollTo("booklet.side.0.back"),
             "第 1 张纸应提供「背面」切换。\(app.debugDescription)"
@@ -80,6 +115,8 @@ final class BookletMakerMobileBookletUITests: BookletMakerMobileUITestCase {
     /// 预览一次只显示每张纸的**一面**（正面或背面，靠切换），所以 4 个
     /// 打印面要分两次才看得到：先看两张纸的正面，再切到背面看内侧。
     func testPrintSideLabelsCarryCorrectPagePairs() {
+        element("booklet.stepNext").tap()  // 版式 → 拼版预览
+
         // 两张纸的正面：(8,1) 与 (6,3)；切到背面后是内侧的 (2,7) 与 (4,5)。
         let sheets: [(front: (Int, Int), back: (Int, Int))] = [
             ((8, 1), (2, 7)),
@@ -121,13 +158,13 @@ final class BookletMakerMobileBookletUITests: BookletMakerMobileUITestCase {
         }
     }
 
-    /// 参数面板的纸张、版式与间距控件均可见可用。
+    /// 参数面板的纸张与间距控件均可见可用。
     func testParameterControlsArePresent() {
-        // 第 2 步是「纸张与版式」。
+        // 版式 → 拼版预览 → 纸张与选项。
+        element("booklet.stepNext").tap()
         element("booklet.stepNext").tap()
 
         XCTAssertTrue(scrollTo("params.paper"), "缺少输出纸张设置")
-        XCTAssertTrue(scrollTo("params.layout"), "缺少版式设置")
         XCTAssertTrue(scrollTo("params.margin"), "缺少边距滑块")
         XCTAssertTrue(scrollTo("params.gutter"), "缺少装订线滑块")
         XCTAssertTrue(scrollTo("params.cutMarks"), "缺少裁切标记开关")
@@ -139,16 +176,12 @@ final class BookletMakerMobileBookletUITests: BookletMakerMobileUITestCase {
     /// 回归重点：分册版式（`signatureFold`）在共享包迁移时被从参数面板里
     /// 删掉了，只剩折叠与简单并排两种，长文档无法拆成可独立装订的小册。
     func testSectionedBookletLayoutIsSelectable() {
-        element("booklet.stepNext").tap()
-        XCTAssertTrue(scrollTo("params.layout"), "缺少版式设置")
-
-        element("params.layout").tap()
-        let sectioned = app.buttons["Sectioned Booklet"]
-        XCTAssertTrue(sectioned.waitForExistence(timeout: 10), app.debugDescription)
+        let sectioned = element("layout.option.signatureFold")
+        XCTAssertTrue(scrollTo("layout.option.signatureFold"), "缺少版式卡片。\(app.debugDescription)")
         sectioned.tap()
 
         XCTAssertTrue(
-            scrollTo("params.signaturePages"),
+            scrollTo("layout.signaturePages"),
             "分册版式应提供「每册页数」选择器。\(app.debugDescription)"
         )
     }
@@ -158,16 +191,18 @@ final class BookletMakerMobileBookletUITests: BookletMakerMobileUITestCase {
     /// 对应 ViewModel 的业务规则：bookletFold 本身已按 4 的倍数补页，
     /// 再叠加补白会产生重复空白。允许用户开启会导致页数与预览不一致。
     func testPadBlankDisabledUnderBookletFold() {
-        element("booklet.stepNext").tap()
+        element("booklet.stepNext").tap()  // 版式 → 拼版预览
+        element("booklet.stepNext").tap()  // 拼版预览 → 纸张与选项
         assertDisabled("params.padBlank")
 
-        // 切到简单对折版式后应可用。
-        XCTAssertTrue(scrollTo("params.layout"))
-        element("params.layout").tap()
-        let simplePair = app.buttons["Simple Pair"]
-        XCTAssertTrue(simplePair.waitForExistence(timeout: 10), app.debugDescription)
-        simplePair.tap()
+        // 回到版式步骤切到简单并排，补白开关应恢复可用。
+        element("booklet.stepPrevious").tap()
+        element("booklet.stepPrevious").tap()
+        XCTAssertTrue(scrollTo("layout.option.simplePair"), "缺少简单并排卡片。\(app.debugDescription)")
+        element("layout.option.simplePair").tap()
 
+        element("booklet.stepNext").tap()
+        element("booklet.stepNext").tap()
         XCTAssertTrue(
             scrollTo("params.padBlank"),
             "切换版式后补白开关消失。\(app.debugDescription)"
@@ -179,7 +214,8 @@ final class BookletMakerMobileBookletUITests: BookletMakerMobileUITestCase {
     ///
     /// 这是「折起来能不能顺读」的唯一可视检查点。
     func testReviewStageKeepsTheFlipPreview() {
-        element("booklet.stepNext").tap()  // 纸张与版式
+        element("booklet.stepNext").tap()  // 拼版预览
+        element("booklet.stepNext").tap()  // 纸张与选项
         element("booklet.stepNext").tap()  // 总览
 
         // 先等阶段标题变成「总览」再断言预览：点完「下一步」到视图切换
@@ -198,7 +234,8 @@ final class BookletMakerMobileBookletUITests: BookletMakerMobileUITestCase {
 
     /// 导出阶段提供分享与保存。
     func testExportStageOffersShareAndSave() {
-        element("booklet.stepNext").tap()  // 纸张与版式
+        element("booklet.stepNext").tap()  // 拼版预览
+        element("booklet.stepNext").tap()  // 纸张与选项
         element("booklet.stepNext").tap()  // 总览
         element("booklet.stepNext").tap()  // 导出
 
@@ -221,5 +258,30 @@ final class BookletMakerMobileBookletUITests: BookletMakerMobileUITestCase {
             RunLoop.current.run(until: Date().addingTimeInterval(0.2))
         }
         return text(of: element)
+    }
+
+    /// 等待某个元素进入选中态。
+    ///
+    /// 点完卡片后选中态不是同一帧生效：卡片是带边框与对勾的 `Button`，
+    /// 选中态由 `accessibilityAddTraits(.isSelected)` 表达，SwiftUI 重新
+    /// 渲染后才出现在 AX 树上。直接读 `isSelected` 会偶发扑空。
+    private func waitForSelection(
+        of element: XCUIElement,
+        timeout: TimeInterval = 10
+    ) -> Bool {
+        let deadline = Date().addingTimeInterval(timeout)
+        while Date() < deadline {
+            if element.isSelected { return true }
+            RunLoop.current.run(until: Date().addingTimeInterval(0.2))
+        }
+        return element.isSelected
+    }
+
+    /// 留下截图附件，供人工核对效果图。
+    private func keep(_ screenshot: XCUIScreenshot, named name: String) {
+        let attachment = XCTAttachment(screenshot: screenshot)
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
     }
 }

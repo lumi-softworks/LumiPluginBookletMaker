@@ -2,8 +2,9 @@
 import BookletMakerCore
 import SwiftUI
 
-/// Six-step booklet flow. The two introductory steps live before PDF import;
-/// this view owns the print preview, settings, review, and export steps.
+/// Seven-step booklet flow. The two introductory steps live before PDF import;
+/// this view owns the layout choice, print preview, settings, review, and
+/// export steps.
 struct BookletPreviewStageView: View {
     @ObservedObject var viewModel: BookletMakerViewModel
     let onExport: () -> Void
@@ -12,7 +13,7 @@ struct BookletPreviewStageView: View {
     let onReturnToGuide: (() -> Void)?
     let onFinish: () -> Void
 
-    @State private var currentStage: BookletStage = .printLayout
+    @State private var currentStage: BookletStage = .layout
     @State private var selectedOutputSides: [Int: OutputSheet.Side] = [:]
     @State private var reviewSpreadIndex = 0
 
@@ -78,6 +79,8 @@ struct BookletPreviewStageView: View {
     @ViewBuilder
     private var stageContent: some View {
         switch currentStage {
+        case .layout:
+            BookletLayoutStepView(viewModel: viewModel)
         case .printLayout:
             printLayoutContent
         case .paperSelection, .cuttingMarks:
@@ -91,17 +94,19 @@ struct BookletPreviewStageView: View {
 
     private var prototypeStep: Int {
         switch currentStage {
-        case .printLayout: 3
-        case .paperSelection, .cuttingMarks: 4
-        case .bindingEffect, .review: 5
-        case .export: 6
+        case .layout: 3
+        case .printLayout: 4
+        case .paperSelection, .cuttingMarks: 5
+        case .bindingEffect, .review: 6
+        case .export: 7
         }
     }
 
     private var stageTitle: String {
         switch currentStage {
+        case .layout: BookletLocalization.string("Layout")
         case .printLayout: BookletLocalization.string("Print Layout")
-        case .paperSelection, .cuttingMarks: BookletLocalization.string("Paper and Layout")
+        case .paperSelection, .cuttingMarks: BookletLocalization.string("Paper and Options")
         case .bindingEffect, .review: BookletLocalization.string("Review")
         case .export: BookletLocalization.string("Export")
         }
@@ -114,12 +119,12 @@ struct BookletPreviewStageView: View {
                     .font(.subheadline.weight(.semibold))
                     .accessibilityIdentifier("booklet.stageTitle")
                 Spacer()
-                Text(BookletLocalization.string("%lld/6", Int64(prototypeStep)))
+                Text(BookletLocalization.string("%lld/7", Int64(prototypeStep)))
                     .font(.caption.weight(.semibold).monospacedDigit())
                     .foregroundStyle(.secondary)
             }
             HStack(spacing: 4) {
-                ForEach(1...6, id: \.self) { step in
+                ForEach(1...7, id: \.self) { step in
                     Capsule()
                         .fill(step <= prototypeStep
                               ? BookletMobileStyle.accent
@@ -134,7 +139,7 @@ struct BookletPreviewStageView: View {
         .frame(maxWidth: .infinity)
     }
 
-    // MARK: - Step 3: print layout
+    // MARK: - Step 4: print layout
 
     private var printLayoutContent: some View {
         GeometryReader { geometry in
@@ -267,7 +272,7 @@ struct BookletPreviewStageView: View {
         BookletLocalization.string("Pages %lld and %lld", Int64(sheet.leftPage), Int64(sheet.rightPage))
     }
 
-    // MARK: - Step 5: review
+    // MARK: - Step 6: review
 
     private var reviewContent: some View {
         ScrollView {
@@ -371,7 +376,7 @@ struct BookletPreviewStageView: View {
         }
     }
 
-    // MARK: - Step 6: export
+    // MARK: - Step 7: export
 
     private var exportContent: some View {
         let outputURL = viewModel.isBusy ? nil : viewModel.lastOutputURL
@@ -442,9 +447,9 @@ struct BookletPreviewStageView: View {
                 }
             } else {
                 HStack(spacing: 10) {
-                    if currentStage != .printLayout || onReturnToGuide != nil {
+                    if currentStage != .layout || onReturnToGuide != nil {
                         Button {
-                            if currentStage == .printLayout {
+                            if currentStage == .layout {
                                 onReturnToGuide?()
                             } else {
                                 currentStage = previousStage
@@ -475,7 +480,8 @@ struct BookletPreviewStageView: View {
 
     private var previousStage: BookletStage {
         switch currentStage {
-        case .printLayout: .printLayout
+        case .layout: .layout
+        case .printLayout: .layout
         case .paperSelection, .cuttingMarks: .printLayout
         case .bindingEffect, .review: .paperSelection
         case .export: .review
@@ -484,7 +490,7 @@ struct BookletPreviewStageView: View {
 
     private var primaryActionTitle: String {
         switch currentStage {
-        case .printLayout, .paperSelection, .cuttingMarks:
+        case .layout, .printLayout, .paperSelection, .cuttingMarks:
             BookletLocalization.string("Next")
         case .bindingEffect, .review:
             BookletLocalization.string("Make Booklet")
@@ -497,7 +503,7 @@ struct BookletPreviewStageView: View {
 
     private var primaryActionSymbol: String {
         switch currentStage {
-        case .printLayout, .paperSelection, .cuttingMarks: "chevron.right"
+        case .layout, .printLayout, .paperSelection, .cuttingMarks: "chevron.right"
         case .bindingEffect, .review: "book.closed"
         case .export: viewModel.lastOutputURL == nil ? "book.closed" : "checkmark"
         }
@@ -505,6 +511,8 @@ struct BookletPreviewStageView: View {
 
     private func advanceStage() {
         switch currentStage {
+        case .layout:
+            currentStage = .printLayout
         case .printLayout:
             currentStage = .paperSelection
         case .paperSelection, .cuttingMarks:

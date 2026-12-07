@@ -64,7 +64,7 @@ final class BookletModelsTests: XCTestCase {
     func testStagesAreOrderedFromLayoutToExport() {
         XCTAssertEqual(
             BookletStage.allCases,
-            [.printLayout, .paperSelection, .cuttingMarks, .bindingEffect, .review, .export]
+            [.layout, .printLayout, .paperSelection, .cuttingMarks, .bindingEffect, .review, .export]
         )
         XCTAssertEqual(
             BookletStage.allCases.map(\.stepNumber),

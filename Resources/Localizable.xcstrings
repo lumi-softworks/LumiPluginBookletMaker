@@ -3111,6 +3111,130 @@
         }
       }
     },
+    "%lld/7" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld/7"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld/7"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld/7"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld/7"
+          }
+        },
+        "zh-TW" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld/7"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld/7"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld/7"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld/7"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld/7"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld/7"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld/7"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld/7"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld/7"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld/7"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld/7"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld/7"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld/7"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld/7"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld/7"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld/7"
+          }
+        }
+      }
+    },
     "%lld%%" : {
       "localizations" : {
         "en" : {
@@ -6966,6 +7090,130 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Buku kecil"
+          }
+        }
+      }
+    },
+    "Booklet · cover" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Booklet · cover"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "小册子 · 封面"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "小冊子 · 封面"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "小冊子 · 封面"
+          }
+        },
+        "zh-TW" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "小冊子 · 封面"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "冊子 · 表紙"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "소책자 · 표지"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heft · Umschlag"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Livret · couverture"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuaderno · portada"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opuscolo · copertina"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apostila · capa"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Брошюра · обложка"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الكتيّب · الغلاف"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kitapçık · kapak"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boekje · omslag"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeszyt · okładka"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tập sách · bìa trước"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เล่มเล็ก · ปกหน้า"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buklet · sampul"
           }
         }
       }
@@ -23542,6 +23790,130 @@
         }
       }
     },
+    "One booklet for all pages. Print both sides, then fold and staple." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One booklet for all pages. Print both sides, then fold and staple."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "全部页面装订成一本。双面打印，再对折装订。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "全部頁面裝訂成一本。雙面列印，再對折裝訂。"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "全部頁面裝訂成一本。雙面列印，再對折裝訂。"
+          }
+        },
+        "zh-TW" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "全部頁面裝訂成一本。雙面列印，再對折裝訂。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "すべてのページを1冊にまとめます。両面印刷してから二つ折りにしてホチキスで留めます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모든 페이지를 한 권으로 만듭니다. 양면 인쇄 후 반으로 접어 스테이플러로 고정하세요."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Seiten in einem Heft. Beidseitig drucken, dann falten und heften."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toutes les pages dans un seul carnet. Imprimez recto verso, puis pliez et agrafez."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todas las páginas en un solo cuadernillo. Imprime a doble cara, luego dobla y grapa."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutte le pagine in un unico opuscolo. Stampa fronte-retro, poi piega e rilega."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todas as páginas em um único livreto. Imprima em frente e verso, depois dobre e grampeie."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все страницы в одной брошюре. Печатайте с двух сторон, затем сложите и скрепите."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كل الصفحات في كتيب واحد. اطبع على الوجهين، ثم اطوِه ودبّسه."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tüm sayfalar tek bir kitapçıkta. Çift taraflı yazdırın, sonra katlayıp zımbalayın."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle pagina's in één boekje. Dubbelzijdig afdrukken, dan vouwen en nieten."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wszystkie strony w jednej broszurze. Drukuj dwustronnie, a potem złóż i zszyj."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tất cả trang trong một tập sách. In hai mặt, sau đó gấp đôi và bấm kim."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ทุกหน้าอยู่ในเล่มเดียว พิมพ์สองหน้า แล้วพับครึ่งและเย็บลวด"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Semua halaman dalam satu buklet. Cetak dua sisi, lalu lipat dan staples."
+          }
+        }
+      }
+    },
     "One file created on this device" : {
       "localizations" : {
         "en" : {
@@ -25660,6 +26032,130 @@
         }
       }
     },
+    "Page %lld · back cover" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Page %lld · back cover"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %lld 页 · 封底"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %lld 頁 · 封底"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %lld 頁 · 封底"
+          }
+        },
+        "zh-TW" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %lld 頁 · 封底"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld ページ · 裏表紙"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 페이지 · 뒷표지"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seite %lld · Rückseite"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Page %lld · dos"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Página %lld · contraportada"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pagina %lld · retro di copertina"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Página %lld · contracapa"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Страница %lld · задняя обложка"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الصفحة %lld · الغلاف الخلفي"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld. sayfa · arka kapak"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pagina %lld · achterkant omslag"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Strona %lld · tylna okładka"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trang %lld · bìa sau"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "หน้า %lld · ปกหลัง"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halaman %lld · sampul belakang"
+          }
+        }
+      }
+    },
     "Page %lld / %lld" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -27525,6 +28021,130 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kertas dan Tata Letak"
+          }
+        }
+      }
+    },
+    "Paper and Options" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paper and Options"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "纸张与选项"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "紙張與選項"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "紙張與選項"
+          }
+        },
+        "zh-TW" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "紙張與選項"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用紙とオプション"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "용지 및 옵션"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Papier und Optionen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Papier et options"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Papel y opciones"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carta e opzioni"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Papel e opções"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Бумага и параметры"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الورق والخيارات"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kağıt ve seçenekler"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Papier en opties"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Papier i opcje"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giấy và tùy chọn"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "กระดาษและตัวเลือก"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kertas dan opsi"
           }
         }
       }
@@ -30391,6 +31011,130 @@
         }
       }
     },
+    "Print the backs too: sheet 1 back has pages 2 and 7, sheet 2 back has pages 4 and 5." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Print the backs too: sheet 1 back has pages 2 and 7, sheet 2 back has pages 4 and 5."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再印背面：第 1 张背面是第 2、7 页，第 2 张背面是第 4、5 页。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再印背面：第 1 張背面是第 2、7 頁，第 2 張背面是第 4、5 頁。"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再印背面：第 1 張背面是第 2、7 頁，第 2 張背面是第 4、5 頁。"
+          }
+        },
+        "zh-TW" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再印背面：第 1 張背面是第 2、7 頁，第 2 張背面是第 4、5 頁。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "裏面も印刷します。1 枚目の裏は 2 ページと 7 ページ、2 枚目の裏は 4 ページと 5 ページです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "뒷면도 인쇄합니다. 첫 번째 장의 뒷면은 2페이지와 7페이지, 두 번째 장의 뒷면은 4페이지와 5페이지입니다."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auch die Rückseiten drucken: Bogen 1 hinten hat die Seiten 2 und 7, Bogen 2 hinten die Seiten 4 und 5."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Imprimez aussi les versos : la feuille 1 verso porte les pages 2 et 7, la feuille 2 verso les pages 4 et 5."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Imprime también los reversos: la hoja 1 por detrás tiene las páginas 2 y 7, la hoja 2 por detrás las páginas 4 y 5."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stampa anche i retri: il retro del foglio 1 ha le pagine 2 e 7, il retro del foglio 2 le pagine 4 e 5."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Imprima também os versos: o verso da folha 1 tem as páginas 2 e 7, o verso da folha 2 tem as páginas 4 e 5."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Напечатайте и обратные стороны: на обороте листа 1 — страницы 2 и 7, на обороте листа 2 — страницы 4 и 5."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اطبع الوجهين الخلفيين أيضًا: ظهر الورقة 1 يحمل الصفحتين 2 و7، وظهر الورقة 2 يحمل الصفحتين 4 و5."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arka yüzleri de yazdırın: 1. kağıdın arkasında 2 ve 7. sayfalar, 2. kağıdın arkasında 4 ve 5. sayfalar var."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Druk ook de achterkanten af: vel 1 achterkant heeft pagina 2 en 7, vel 2 achterkant pagina 4 en 5."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wydrukuj także tyły: tył arkusza 1 ma strony 2 i 7, tył arkusza 2 ma strony 4 i 5."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In cả mặt sau: mặt sau tờ 1 gồm trang 2 và 7, mặt sau tờ 2 gồm trang 4 và 5."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "พิมพ์ด้านหลังด้วย: ด้านหลังแผ่นที่ 1 คือหน้า 2 และ 7 ส่วนด้านหลังแผ่นที่ 2 คือหน้า 4 และ 5"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cetak juga sisi belakangnya: sisi belakang lembar 1 memuat halaman 2 dan 7, sisi belakang lembar 2 memuat halaman 4 dan 5."
+          }
+        }
+      }
+    },
     "Print two pages side by side on %@ paper." : {
       "localizations" : {
         "en" : {
@@ -32003,6 +32747,130 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Susun ulang halaman untuk pencetakan dua sisi yang dilipat."
+          }
+        }
+      }
+    },
+    "Reorder the 8 pages onto 2 A4 sheets: sheet 1 front has pages 8 and 1, sheet 2 front has pages 6 and 3." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reorder the 8 pages onto 2 A4 sheets: sheet 1 front has pages 8 and 1, sheet 2 front has pages 6 and 3."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "把 8 页重排到 2 张 A4 上：第 1 张正面是第 8、1 页，第 2 张正面是第 6、3 页。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "把 8 頁重排到 2 張 A4 上：第 1 張正面是第 8、1 頁，第 2 張正面是第 6、3 頁。"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "把 8 頁重排到 2 張 A4 上：第 1 張正面是第 8、1 頁，第 2 張正面是第 6、3 頁。"
+          }
+        },
+        "zh-TW" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "把 8 頁重排到 2 張 A4 上：第 1 張正面是第 8、1 頁，第 2 張正面是第 6、3 頁。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "8 ページを 2 枚の A4 に並べ替えます。1 枚目の表は 8 ページと 1 ページ、2 枚目の表は 6 ページと 3 ページです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "8페이지를 A4 2장에 다시 배치합니다. 첫 번째 장의 앞면은 8페이지와 1페이지, 두 번째 장의 앞면은 6페이지와 3페이지입니다."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die 8 Seiten auf 2 A4-Bögen neu anordnen: Bogen 1 vorn hat die Seiten 8 und 1, Bogen 2 vorn die Seiten 6 und 3."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réordonnez les 8 pages sur 2 feuilles A4 : la feuille 1 recto porte les pages 8 et 1, la feuille 2 recto les pages 6 et 3."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reordena las 8 páginas en 2 hojas A4: la hoja 1 por delante tiene las páginas 8 y 1, la hoja 2 por delante las páginas 6 y 3."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riordina le 8 pagine su 2 fogli A4: il fronte del foglio 1 ha le pagine 8 e 1, il fronte del foglio 2 le pagine 6 e 3."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reorganize as 8 páginas em 2 folhas A4: a frente da folha 1 tem as páginas 8 e 1, a frente da folha 2 tem as páginas 6 e 3."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Переставьте 8 страниц на 2 листа A4: на лицевой стороне листа 1 — страницы 8 и 1, на лицевой стороне листа 2 — страницы 6 и 3."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أعد ترتيب الصفحات الثماني على ورقتين A4: وجه الورقة 1 يحمل الصفحتين 8 و1، ووجه الورقة 2 يحمل الصفحتين 6 و3."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "8 sayfayı 2 A4 kağıda yeniden yerleştirin: 1. kağıdın ön yüzünde 8 ve 1. sayfalar, 2. kağıdın ön yüzünde 6 ve 3. sayfalar var."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Herschik de 8 pagina’s over 2 A4-vellen: vel 1 voorkant heeft pagina 8 en 1, vel 2 voorkant pagina 6 en 3."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uporządkuj 8 stron na 2 arkuszach A4: przód arkusza 1 ma strony 8 i 1, przód arkusza 2 ma strony 6 i 3."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sắp xếp lại 8 trang lên 2 tờ A4: mặt trước tờ 1 gồm trang 8 và 1, mặt trước tờ 2 gồm trang 6 và 3."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "จัดเรียง 8 หน้าใหม่ลงบนกระดาษ A4 จำนวน 2 แผ่น: ด้านหน้าแผ่นที่ 1 คือหน้า 8 และ 1 ส่วนด้านหน้าแผ่นที่ 2 คือหน้า 6 และ 3"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Susun ulang 8 halaman ke 2 lembar A4: sisi depan lembar 1 memuat halaman 8 dan 1, sisi depan lembar 2 memuat halaman 6 dan 3."
           }
         }
       }
@@ -34247,6 +35115,254 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lembar"
+          }
+        }
+      }
+    },
+    "Sheet %lld · back" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sheet %lld · back"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %lld 张 · 背面"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %lld 張 · 背面"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %lld 張 · 背面"
+          }
+        },
+        "zh-TW" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %lld 張 · 背面"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 枚目 · 裏"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld번째 장 · 뒷면"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bogen %lld · hinten"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feuille %lld · verso"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoja %lld · reverso"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foglio %lld · retro"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Folha %lld · verso"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Лист %lld · оборот"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الورقة %lld · الوجه الخلفي"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld. kağıt · arka yüz"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vel %lld · achterkant"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arkusz %lld · tył"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tờ %lld · mặt sau"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "แผ่นที่ %lld · ด้านหลัง"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lembar %lld · sisi belakang"
+          }
+        }
+      }
+    },
+    "Sheet %lld · front" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sheet %lld · front"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %lld 张 · 正面"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %lld 張 · 正面"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %lld 張 · 正面"
+          }
+        },
+        "zh-TW" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %lld 張 · 正面"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 枚目 · 表"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld번째 장 · 앞면"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bogen %lld · vorn"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feuille %lld · recto"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoja %lld · anverso"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foglio %lld · fronte"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Folha %lld · frente"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Лист %lld · лицевая сторона"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الورقة %lld · الوجه الأمامي"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld. kağıt · ön yüz"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vel %lld · voorkant"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arkusz %lld · przód"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tờ %lld · mặt trước"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "แผ่นที่ %lld · ด้านหน้า"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lembar %lld · sisi depan"
           }
         }
       }
@@ -37619,6 +38735,130 @@
         }
       }
     },
+    "Split the pages into several booklets, then stack them." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Split the pages into several booklets, then stack them."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "把页面拆成几本小册子，再叠在一起。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "把頁面拆成幾本小冊子，再疊在一起。"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "把頁面拆成幾本小冊子，再疊在一起。"
+          }
+        },
+        "zh-TW" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "把頁面拆成幾本小冊子，再疊在一起。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ページを複数の小冊子に分け、それらを重ねます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "페이지를 여러 권의 소책자로 나눈 뒤 겹쳐 놓습니다."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Seiten in mehrere Hefte aufteilen und diese stapeln."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Répartissez les pages dans plusieurs carnets, puis empilez-les."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divide las páginas en varios cuadernillos y luego apílalos."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suddividi le pagine in più opuscoli, poi impilali."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divida as páginas em vários livreletos e depois empilhe-os."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разделите страницы на несколько брошюр, затем сложите их стопкой."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قسّم الصفحات إلى عدة كتيبات، ثم رتّبها فوق بعضها."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sayfaları birkaç kitapçığa bölün, ardından üst üste koyun."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verdeel de pagina's over meerdere boekjes en stapel ze op."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podziel strony na kilka broszur, a potem ułóż je w stos."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chia các trang thành nhiều tập sách, rồi xếp chồng lên nhau."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "แยกหน้าออกเป็นหลายเล่ม แล้ววางซ้อนกัน"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bagi halaman menjadi beberapa buklet, lalu tumpuk."
+          }
+        }
+      }
+    },
     "Split this PDF instead" : {
       "localizations" : {
         "en" : {
@@ -37863,6 +39103,130 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Memisahkan PDF"
+          }
+        }
+      }
+    },
+    "Stack the two sheets, fold and staple. Flip through it: pages 1 to 8 read in order." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stack the two sheets, fold and staple. Flip through it: pages 1 to 8 read in order."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "两张纸叠起来对折、装订成册。翻一遍：第 1 页到第 8 页正好按顺序读。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "兩張紙疊起來對折、裝訂成冊。翻一遍：第 1 頁到第 8 頁正好按順序讀。"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "兩張紙疊起來對折、裝訂成冊。翻一遍：第 1 頁到第 8 頁正好按順序讀。"
+          }
+        },
+        "zh-TW" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "兩張紙疊起來對折、裝訂成冊。翻一遍：第 1 頁到第 8 頁正好按順序讀。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2 枚を重ねて折り、綴じて冊子にします。めくると 1 ページから 8 ページまで順番に読めます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "두 장을 겹쳐 접고 철한 뒤 제본합니다. 넘기면 1페이지부터 8페이지까지 순서대로 읽힙니다."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die beiden Bögen stapeln, falten und heften. Durchblättern: Die Seiten 1 bis 8 lesen sich der Reihe nach."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empilez les deux feuilles, pliez et agrafez. Feuilletez : les pages 1 à 8 se lisent dans l’ordre."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apila las dos hojas, dóblalas y engrápalas. Al hojearlo, las páginas 1 a 8 se leen en orden."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impila i due fogli, piegali e spillali. Sfogliando, le pagine da 1 a 8 si leggono in ordine."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empilhe as duas folhas, dobre e grampeie. Ao folhear, as páginas 1 a 8 são lidas em ordem."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сложите два листа, согните и скрепите. Пролистайте: страницы с 1-й по 8-ю идут по порядку."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رتّب الورقتين فوق بعضهما، ثم اطوِهما ودبّسهما. قلّب الصفحات: تُقرأ الصفحات من 1 إلى 8 بالترتيب."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İki kağıdı üst üste koyun, katlayın ve zımbalayın. Karıştırınca 1’den 8’e kadar sayfalar sırayla okunur."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stapel de twee vellen, vouw en niet ze. Blader erdoorheen: pagina 1 tot 8 leest op volgorde."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Złóż oba arkusze, złóż na pół i zszyj. Przekartkuj: strony od 1 do 8 czyta się po kolei."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xếp chồng hai tờ, gấp đôi và bấm kim. Lật qua: trang 1 đến 8 đọc đúng thứ tự."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ซ้อนกระดาษสองแผ่น พับครึ่ง แล้วเย็บเล่ม เมื่อพลิกดูจะอ่านหน้า 1 ถึงหน้า 8 เรียงตามลำดับ"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tumpuk dua lembar, lipat, lalu staples. Balik halaman: halaman 1 sampai 8 terbaca berurutan."
           }
         }
       }
@@ -38732,6 +40096,130 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ketuk celah antar halaman. Gunting biru menandai titik pisah."
+          }
+        }
+      }
+    },
+    "The original PDF has 8 pages, in order from page 1 to page 8." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The original PDF has 8 pages, in order from page 1 to page 8."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "原 PDF 有 8 页，从第 1 页排到第 8 页。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "原 PDF 有 8 頁，從第 1 頁排到第 8 頁。"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "原 PDF 有 8 頁，從第 1 頁排到第 8 頁。"
+          }
+        },
+        "zh-TW" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "原 PDF 有 8 頁，從第 1 頁排到第 8 頁。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "元の PDF は 8 ページで、1 ページ目から 8 ページ目まで並んでいます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "원본 PDF는 8페이지이며 1페이지부터 8페이지까지 순서대로 있습니다."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Original-PDF hat 8 Seiten, in der Reihenfolge von Seite 1 bis Seite 8."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le PDF d’origine compte 8 pages, dans l’ordre de la page 1 à la page 8."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El PDF original tiene 8 páginas, en orden de la página 1 a la página 8."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il PDF originale ha 8 pagine, in ordine dalla pagina 1 alla pagina 8."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O PDF original tem 8 páginas, na ordem da página 1 até a página 8."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В исходном PDF 8 страниц, по порядку от 1-й до 8-й."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ملف PDF الأصلي يتكوّن من 8 صفحات، مرتبة من الصفحة 1 إلى الصفحة 8."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Özgün PDF 8 sayfadan oluşur ve 1. sayfadan 8. sayfaya kadar sıralanır."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De originele pdf heeft 8 pagina’s, in volgorde van pagina 1 tot pagina 8."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oryginalny PDF ma 8 stron, w kolejności od strony 1 do strony 8."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PDF gốc có 8 trang, xếp theo thứ tự từ trang 1 đến trang 8."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ไฟล์ PDF ต้นฉบับมี 8 หน้า เรียงลำดับตั้งแต่หน้า 1 ถึงหน้า 8"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PDF asli memiliki 8 halaman, berurutan dari halaman 1 sampai halaman 8."
           }
         }
       }
@@ -39848,6 +41336,130 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ubah PDF menjadi buklet terlipat, gabungkan, atau bagi menjadi beberapa file."
+          }
+        }
+      }
+    },
+    "Two pages per sheet, in reading order. No folding." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Two pages per sheet, in reading order. No folding."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每张纸两页，按阅读顺序排列，不折叠。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每張紙兩頁，按閱讀順序排列，不摺疊。"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每張紙兩頁，按閱讀順序排列，不摺疊。"
+          }
+        },
+        "zh-TW" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每張紙兩頁，按閱讀順序排列，不摺疊。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1枚に2ページずつ、読み順のまま並べます。折りません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "한 장에 두 페이지씩 읽는 순서대로 배치합니다. 접지 않습니다."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zwei Seiten pro Blatt, in Lesereihenfolge. Nicht falten."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deux pages par feuille, dans l'ordre de lecture. Sans pliage."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dos páginas por hoja, en orden de lectura. Sin doblar."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Due pagine per foglio, in ordine di lettura. Senza piegare."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duas páginas por folha, na ordem de leitura. Sem dobrar."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Две страницы на листе, в порядке чтения. Без сгибания."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صفحتان في كل ورقة، بترتيب القراءة. بدون طيّ."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yaprak başına iki sayfa, okuma sırasıyla. Katlama yok."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twee pagina's per vel, in leesvolgorde. Niet vouwen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dwie strony na arkuszu, w kolejności czytania. Bez składania."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hai trang mỗi tờ, theo thứ tự đọc. Không gấp."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "สองหน้าต่อแผ่น ตามลำดับการอ่าน ไม่ต้องพับ"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dua halaman per lembar, sesuai urutan baca. Tanpa lipatan."
           }
         }
       }
@@ -42331,998 +43943,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Perbesar"
-          }
-        }
-      }
-    },
-    "The original PDF has 8 pages, in order from page 1 to page 8." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The original PDF has 8 pages, in order from page 1 to page 8."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "原 PDF 有 8 页，从第 1 页排到第 8 页。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "原 PDF 有 8 頁，從第 1 頁排到第 8 頁。"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "原 PDF 有 8 頁，從第 1 頁排到第 8 頁。"
-          }
-        },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "原 PDF 有 8 頁，從第 1 頁排到第 8 頁。"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "元の PDF は 8 ページで、1 ページ目から 8 ページ目まで並んでいます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "원본 PDF는 8페이지이며 1페이지부터 8페이지까지 순서대로 있습니다."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Das Original-PDF hat 8 Seiten, in der Reihenfolge von Seite 1 bis Seite 8."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le PDF d’origine compte 8 pages, dans l’ordre de la page 1 à la page 8."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El PDF original tiene 8 páginas, en orden de la página 1 a la página 8."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Il PDF originale ha 8 pagine, in ordine dalla pagina 1 alla pagina 8."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O PDF original tem 8 páginas, na ordem da página 1 até a página 8."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "В исходном PDF 8 страниц, по порядку от 1-й до 8-й."
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ملف PDF الأصلي يتكوّن من 8 صفحات، مرتبة من الصفحة 1 إلى الصفحة 8."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Özgün PDF 8 sayfadan oluşur ve 1. sayfadan 8. sayfaya kadar sıralanır."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "De originele pdf heeft 8 pagina’s, in volgorde van pagina 1 tot pagina 8."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Oryginalny PDF ma 8 stron, w kolejności od strony 1 do strony 8."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PDF gốc có 8 trang, xếp theo thứ tự từ trang 1 đến trang 8."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ไฟล์ PDF ต้นฉบับมี 8 หน้า เรียงลำดับตั้งแต่หน้า 1 ถึงหน้า 8"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PDF asli memiliki 8 halaman, berurutan dari halaman 1 sampai halaman 8."
-          }
-        }
-      }
-    },
-    "Reorder the 8 pages onto 2 A4 sheets: sheet 1 front has pages 8 and 1, sheet 2 front has pages 6 and 3." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reorder the 8 pages onto 2 A4 sheets: sheet 1 front has pages 8 and 1, sheet 2 front has pages 6 and 3."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "把 8 页重排到 2 张 A4 上：第 1 张正面是第 8、1 页，第 2 张正面是第 6、3 页。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "把 8 頁重排到 2 張 A4 上：第 1 張正面是第 8、1 頁，第 2 張正面是第 6、3 頁。"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "把 8 頁重排到 2 張 A4 上：第 1 張正面是第 8、1 頁，第 2 張正面是第 6、3 頁。"
-          }
-        },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "把 8 頁重排到 2 張 A4 上：第 1 張正面是第 8、1 頁，第 2 張正面是第 6、3 頁。"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "8 ページを 2 枚の A4 に並べ替えます。1 枚目の表は 8 ページと 1 ページ、2 枚目の表は 6 ページと 3 ページです。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "8페이지를 A4 2장에 다시 배치합니다. 첫 번째 장의 앞면은 8페이지와 1페이지, 두 번째 장의 앞면은 6페이지와 3페이지입니다."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die 8 Seiten auf 2 A4-Bögen neu anordnen: Bogen 1 vorn hat die Seiten 8 und 1, Bogen 2 vorn die Seiten 6 und 3."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Réordonnez les 8 pages sur 2 feuilles A4 : la feuille 1 recto porte les pages 8 et 1, la feuille 2 recto les pages 6 et 3."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reordena las 8 páginas en 2 hojas A4: la hoja 1 por delante tiene las páginas 8 y 1, la hoja 2 por delante las páginas 6 y 3."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Riordina le 8 pagine su 2 fogli A4: il fronte del foglio 1 ha le pagine 8 e 1, il fronte del foglio 2 le pagine 6 e 3."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reorganize as 8 páginas em 2 folhas A4: a frente da folha 1 tem as páginas 8 e 1, a frente da folha 2 tem as páginas 6 e 3."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Переставьте 8 страниц на 2 листа A4: на лицевой стороне листа 1 — страницы 8 и 1, на лицевой стороне листа 2 — страницы 6 и 3."
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "أعد ترتيب الصفحات الثماني على ورقتين A4: وجه الورقة 1 يحمل الصفحتين 8 و1، ووجه الورقة 2 يحمل الصفحتين 6 و3."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "8 sayfayı 2 A4 kağıda yeniden yerleştirin: 1. kağıdın ön yüzünde 8 ve 1. sayfalar, 2. kağıdın ön yüzünde 6 ve 3. sayfalar var."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Herschik de 8 pagina’s over 2 A4-vellen: vel 1 voorkant heeft pagina 8 en 1, vel 2 voorkant pagina 6 en 3."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Uporządkuj 8 stron na 2 arkuszach A4: przód arkusza 1 ma strony 8 i 1, przód arkusza 2 ma strony 6 i 3."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sắp xếp lại 8 trang lên 2 tờ A4: mặt trước tờ 1 gồm trang 8 và 1, mặt trước tờ 2 gồm trang 6 và 3."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "จัดเรียง 8 หน้าใหม่ลงบนกระดาษ A4 จำนวน 2 แผ่น: ด้านหน้าแผ่นที่ 1 คือหน้า 8 และ 1 ส่วนด้านหน้าแผ่นที่ 2 คือหน้า 6 และ 3"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Susun ulang 8 halaman ke 2 lembar A4: sisi depan lembar 1 memuat halaman 8 dan 1, sisi depan lembar 2 memuat halaman 6 dan 3."
-          }
-        }
-      }
-    },
-    "Print the backs too: sheet 1 back has pages 2 and 7, sheet 2 back has pages 4 and 5." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Print the backs too: sheet 1 back has pages 2 and 7, sheet 2 back has pages 4 and 5."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "再印背面：第 1 张背面是第 2、7 页，第 2 张背面是第 4、5 页。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "再印背面：第 1 張背面是第 2、7 頁，第 2 張背面是第 4、5 頁。"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "再印背面：第 1 張背面是第 2、7 頁，第 2 張背面是第 4、5 頁。"
-          }
-        },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "再印背面：第 1 張背面是第 2、7 頁，第 2 張背面是第 4、5 頁。"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "裏面も印刷します。1 枚目の裏は 2 ページと 7 ページ、2 枚目の裏は 4 ページと 5 ページです。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "뒷면도 인쇄합니다. 첫 번째 장의 뒷면은 2페이지와 7페이지, 두 번째 장의 뒷면은 4페이지와 5페이지입니다."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Auch die Rückseiten drucken: Bogen 1 hinten hat die Seiten 2 und 7, Bogen 2 hinten die Seiten 4 und 5."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Imprimez aussi les versos : la feuille 1 verso porte les pages 2 et 7, la feuille 2 verso les pages 4 et 5."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Imprime también los reversos: la hoja 1 por detrás tiene las páginas 2 y 7, la hoja 2 por detrás las páginas 4 y 5."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stampa anche i retri: il retro del foglio 1 ha le pagine 2 e 7, il retro del foglio 2 le pagine 4 e 5."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Imprima também os versos: o verso da folha 1 tem as páginas 2 e 7, o verso da folha 2 tem as páginas 4 e 5."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Напечатайте и обратные стороны: на обороте листа 1 — страницы 2 и 7, на обороте листа 2 — страницы 4 и 5."
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اطبع الوجهين الخلفيين أيضًا: ظهر الورقة 1 يحمل الصفحتين 2 و7، وظهر الورقة 2 يحمل الصفحتين 4 و5."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Arka yüzleri de yazdırın: 1. kağıdın arkasında 2 ve 7. sayfalar, 2. kağıdın arkasında 4 ve 5. sayfalar var."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Druk ook de achterkanten af: vel 1 achterkant heeft pagina 2 en 7, vel 2 achterkant pagina 4 en 5."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wydrukuj także tyły: tył arkusza 1 ma strony 2 i 7, tył arkusza 2 ma strony 4 i 5."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "In cả mặt sau: mặt sau tờ 1 gồm trang 2 và 7, mặt sau tờ 2 gồm trang 4 và 5."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "พิมพ์ด้านหลังด้วย: ด้านหลังแผ่นที่ 1 คือหน้า 2 และ 7 ส่วนด้านหลังแผ่นที่ 2 คือหน้า 4 และ 5"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cetak juga sisi belakangnya: sisi belakang lembar 1 memuat halaman 2 dan 7, sisi belakang lembar 2 memuat halaman 4 dan 5."
-          }
-        }
-      }
-    },
-    "Stack the two sheets, fold and staple. Flip through it: pages 1 to 8 read in order." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stack the two sheets, fold and staple. Flip through it: pages 1 to 8 read in order."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "两张纸叠起来对折、装订成册。翻一遍：第 1 页到第 8 页正好按顺序读。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "兩張紙疊起來對折、裝訂成冊。翻一遍：第 1 頁到第 8 頁正好按順序讀。"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "兩張紙疊起來對折、裝訂成冊。翻一遍：第 1 頁到第 8 頁正好按順序讀。"
-          }
-        },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "兩張紙疊起來對折、裝訂成冊。翻一遍：第 1 頁到第 8 頁正好按順序讀。"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "2 枚を重ねて折り、綴じて冊子にします。めくると 1 ページから 8 ページまで順番に読めます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "두 장을 겹쳐 접고 철한 뒤 제본합니다. 넘기면 1페이지부터 8페이지까지 순서대로 읽힙니다."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die beiden Bögen stapeln, falten und heften. Durchblättern: Die Seiten 1 bis 8 lesen sich der Reihe nach."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Empilez les deux feuilles, pliez et agrafez. Feuilletez : les pages 1 à 8 se lisent dans l’ordre."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apila las dos hojas, dóblalas y engrápalas. Al hojearlo, las páginas 1 a 8 se leen en orden."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Impila i due fogli, piegali e spillali. Sfogliando, le pagine da 1 a 8 si leggono in ordine."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Empilhe as duas folhas, dobre e grampeie. Ao folhear, as páginas 1 a 8 são lidas em ordem."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Сложите два листа, согните и скрепите. Пролистайте: страницы с 1-й по 8-ю идут по порядку."
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "رتّب الورقتين فوق بعضهما، ثم اطوِهما ودبّسهما. قلّب الصفحات: تُقرأ الصفحات من 1 إلى 8 بالترتيب."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "İki kağıdı üst üste koyun, katlayın ve zımbalayın. Karıştırınca 1’den 8’e kadar sayfalar sırayla okunur."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stapel de twee vellen, vouw en niet ze. Blader erdoorheen: pagina 1 tot 8 leest op volgorde."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Złóż oba arkusze, złóż na pół i zszyj. Przekartkuj: strony od 1 do 8 czyta się po kolei."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Xếp chồng hai tờ, gấp đôi và bấm kim. Lật qua: trang 1 đến 8 đọc đúng thứ tự."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ซ้อนกระดาษสองแผ่น พับครึ่ง แล้วเย็บเล่ม เมื่อพลิกดูจะอ่านหน้า 1 ถึงหน้า 8 เรียงตามลำดับ"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tumpuk dua lembar, lipat, lalu staples. Balik halaman: halaman 1 sampai 8 terbaca berurutan."
-          }
-        }
-      }
-    },
-    "Sheet %lld · front" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sheet %lld · front"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "第 %lld 张 · 正面"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "第 %lld 張 · 正面"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "第 %lld 張 · 正面"
-          }
-        },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "第 %lld 張 · 正面"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld 枚目 · 表"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld번째 장 · 앞면"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bogen %lld · vorn"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Feuille %lld · recto"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hoja %lld · anverso"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Foglio %lld · fronte"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Folha %lld · frente"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Лист %lld · лицевая сторона"
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "الورقة %lld · الوجه الأمامي"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld. kağıt · ön yüz"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vel %lld · voorkant"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Arkusz %lld · przód"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tờ %lld · mặt trước"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "แผ่นที่ %lld · ด้านหน้า"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lembar %lld · sisi depan"
-          }
-        }
-      }
-    },
-    "Sheet %lld · back" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sheet %lld · back"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "第 %lld 张 · 背面"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "第 %lld 張 · 背面"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "第 %lld 張 · 背面"
-          }
-        },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "第 %lld 張 · 背面"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld 枚目 · 裏"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld번째 장 · 뒷면"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bogen %lld · hinten"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Feuille %lld · verso"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hoja %lld · reverso"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Foglio %lld · retro"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Folha %lld · verso"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Лист %lld · оборот"
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "الورقة %lld · الوجه الخلفي"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld. kağıt · arka yüz"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vel %lld · achterkant"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Arkusz %lld · tył"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tờ %lld · mặt sau"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "แผ่นที่ %lld · ด้านหลัง"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lembar %lld · sisi belakang"
-          }
-        }
-      }
-    },
-    "Booklet · cover" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Booklet · cover"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "小册子 · 封面"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "小冊子 · 封面"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "小冊子 · 封面"
-          }
-        },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "小冊子 · 封面"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "冊子 · 表紙"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "소책자 · 표지"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Heft · Umschlag"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Livret · couverture"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cuaderno · portada"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Opuscolo · copertina"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apostila · capa"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Брошюра · обложка"
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "الكتيّب · الغلاف"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kitapçık · kapak"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Boekje · omslag"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zeszyt · okładka"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tập sách · bìa trước"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "เล่มเล็ก · ปกหน้า"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Buklet · sampul"
-          }
-        }
-      }
-    },
-    "Page %lld · back cover" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Page %lld · back cover"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "第 %lld 页 · 封底"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "第 %lld 頁 · 封底"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "第 %lld 頁 · 封底"
-          }
-        },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "第 %lld 頁 · 封底"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld ページ · 裏表紙"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld 페이지 · 뒷표지"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Seite %lld · Rückseite"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Page %lld · dos"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Página %lld · contraportada"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pagina %lld · retro di copertina"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Página %lld · contracapa"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Страница %lld · задняя обложка"
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "الصفحة %lld · الغلاف الخلفي"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld. sayfa · arka kapak"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pagina %lld · achterkant omslag"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Strona %lld · tylna okładka"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Trang %lld · bìa sau"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "หน้า %lld · ปกหลัง"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Halaman %lld · sampul belakang"
           }
         }
       }

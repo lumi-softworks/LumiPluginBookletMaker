@@ -2,8 +2,10 @@
 import BookletMakerCore
 import SwiftUI
 
-/// Booklet 原生参数面板：输出纸张与布局、边距/装订线、裁切与补白选项。
-/// 所有控件直接绑定共享 `BookletSettings`，改动即时反映到拼版预览。
+/// Booklet 原生参数面板：输出纸张、边距/装订线、裁切与补白选项。
+/// 版式与「每册页数」在独立的「版式」步骤里选（`BookletLayoutStepView`），
+/// 这里只管不改变页序的参数。所有控件直接绑定共享 `BookletSettings`，
+/// 改动即时反映到拼版预览。
 struct BookletParameterPanelView: View {
     @ObservedObject var viewModel: BookletMakerViewModel
 
@@ -33,36 +35,6 @@ struct BookletParameterPanelView: View {
                 }
                 .pickerStyle(.menu)
                 .accessibilityIdentifier("params.paper")
-            }
-
-            HStack {
-                Label(BookletLocalization.string("Layout"), systemImage: "rectangle.split.2x1")
-                Spacer()
-                Picker(BookletLocalization.string("Layout"), selection: $viewModel.settings.layout) {
-                    Text(BookletLocalization.string("Booklet Fold")).tag(LayoutMode.bookletFold)
-                    Text(BookletLocalization.string("Sectioned Booklet")).tag(LayoutMode.signatureFold)
-                    Text(BookletLocalization.string("Simple Pair")).tag(LayoutMode.simplePair)
-                }
-                .pickerStyle(.menu)
-                .accessibilityIdentifier("params.layout")
-            }
-
-            // 分册版式才需要「每册页数」：折叠版式固定 4 页一册，
-            // 简单并排根本不分组。
-            if viewModel.settings.layout == .signatureFold {
-                HStack {
-                    Label(BookletLocalization.string("Pages per signature"), systemImage: "rectangle.stack")
-                    Spacer()
-                    Picker(BookletLocalization.string("Pages per signature"),
-                           selection: $viewModel.settings.signaturePageCount) {
-                        ForEach(BookletSettings.signaturePageCountOptions, id: \.self) { count in
-                            Text(BookletLocalization.string("%lld pages", Int64(count)))
-                                .tag(count)
-                        }
-                    }
-                    .pickerStyle(.menu)
-                    .accessibilityIdentifier("params.signaturePages")
-                }
             }
         }
     }

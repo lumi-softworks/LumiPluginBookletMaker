@@ -31,7 +31,7 @@ class BookletMakerMobileUITestCase: XCTestCase {
     static let hostBundleID = "com.coffic.bookletmaker.mobile.testhost"
 
     /// 阶段指示器的数量，对应 `BookletStage.allCases`。
-    static let stageCount = 6
+    static let stageCount = 7
 
     override func setUpWithError() throws {
         continueAfterFailure = false

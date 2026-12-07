@@ -4,10 +4,10 @@ import Foundation
 
 /// Booklet 工具的纵向流程阶段。
 ///
-/// 顺序固定：拼版预览 → 纸张选择 → 裁切线 → 装订效果 → 总览 → 导出。
-/// 纸张选择、裁切线与装订效果的原生编辑控件在 T6 接入；T4 先打通
-/// 阶段导航与拼版预览 / 总览 / 导出。
+/// 顺序固定：版式 → 拼版预览 → 纸张选择 → 裁切线 → 装订效果 → 总览 → 导出。
+/// 版式决定后面每一步的拼版结果，因此单独成一步并配效果图，不埋在参数面板里。
 enum BookletStage: String, CaseIterable, Identifiable, Sendable {
+    case layout
     case printLayout
     case paperSelection
     case cuttingMarks
@@ -19,6 +19,7 @@ enum BookletStage: String, CaseIterable, Identifiable, Sendable {
 
     var title: String {
         switch self {
+        case .layout: BookletLocalization.string("Layout")
         case .printLayout: BookletLocalization.string("Print Layout")
         case .paperSelection: BookletLocalization.string("Paper")
         case .cuttingMarks: BookletLocalization.string("Cut Marks")
@@ -30,6 +31,7 @@ enum BookletStage: String, CaseIterable, Identifiable, Sendable {
 
     var systemImage: String {
         switch self {
+        case .layout: "rectangle.split.2x1"
         case .printLayout: "doc.on.doc"
         case .paperSelection: "rectangle.portrait.on.rectangle.portrait"
         case .cuttingMarks: "scissors"
@@ -42,12 +44,13 @@ enum BookletStage: String, CaseIterable, Identifiable, Sendable {
     /// 阶段序号（1-based），用于可访问性排序与步骤指示。
     var stepNumber: Int {
         switch self {
-        case .printLayout: 1
-        case .paperSelection: 2
-        case .cuttingMarks: 3
-        case .bindingEffect: 4
-        case .review: 5
-        case .export: 6
+        case .layout: 1
+        case .printLayout: 2
+        case .paperSelection: 3
+        case .cuttingMarks: 4
+        case .bindingEffect: 5
+        case .review: 6
+        case .export: 7
         }
     }
 

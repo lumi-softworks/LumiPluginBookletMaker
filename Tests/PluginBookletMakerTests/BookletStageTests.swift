@@ -6,6 +6,7 @@ final class BookletStageTests: XCTestCase {
 
     func testStageOrderIsFixed() {
         XCTAssertEqual(BookletStage.allCases, [
+            .layout,
             .printLayout,
             .paperSelection,
             .cuttingMarks,
@@ -13,7 +14,7 @@ final class BookletStageTests: XCTestCase {
             .review,
             .export,
         ])
-        XCTAssertEqual(BookletStage.allCases.map(\.stepNumber), [1, 2, 3, 4, 5, 6])
+        XCTAssertEqual(BookletStage.allCases.map(\.stepNumber), [1, 2, 3, 4, 5, 6, 7])
     }
 
     func testStageComparisonMatchesOrder() {
