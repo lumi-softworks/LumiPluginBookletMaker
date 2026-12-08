@@ -2,40 +2,22 @@
 import BookletMakerCore
 import SwiftUI
 
-/// Booklet 原生参数面板：输出纸张、边距/装订线、裁切与补白选项。
-/// 版式与「每册页数」在独立的「版式」步骤里选（`BookletLayoutStepView`），
-/// 这里只管不改变页序的参数。所有控件直接绑定共享 `BookletSettings`，
-/// 改动即时反映到拼版预览。
+/// Booklet 原生参数面板：边距/装订线、裁切与补白选项。
+/// 版式在独立的「版式」步骤里选（`BookletLayoutStepView`），纸张在
+/// 「拼版预览」步骤里选（`BookletPreviewStageView` 的纸张卡片），
+/// 这里只管其余不会改变页序的参数。所有控件直接绑定共享
+/// `BookletSettings`，改动即时反映到拼版预览。
 struct BookletParameterPanelView: View {
     @ObservedObject var viewModel: BookletMakerViewModel
 
     var body: some View {
         ScrollView {
             VStack(spacing: 16) {
-                outputSection
                 spacingSection
                 printOptionsSection
             }
             .padding(.horizontal, 16)
             .padding(.vertical, 12)
-        }
-    }
-
-    // MARK: - Output
-
-    private var outputSection: some View {
-        parameterSection(BookletLocalization.string("Output")) {
-            HStack {
-                Label(BookletLocalization.string("Paper"), systemImage: "rectangle.portrait.on.rectangle.portrait")
-                Spacer()
-                Picker(BookletLocalization.string("Paper"), selection: $viewModel.settings.outputPaper) {
-                    ForEach(PaperSize.allCases) { paper in
-                        Text(paper.displayName).tag(paper)
-                    }
-                }
-                .pickerStyle(.menu)
-                .accessibilityIdentifier("params.paper")
-            }
         }
     }
 

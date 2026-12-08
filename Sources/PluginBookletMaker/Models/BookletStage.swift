@@ -21,7 +21,7 @@ enum BookletStage: String, CaseIterable, Identifiable, Sendable {
         switch self {
         case .layout: BookletLocalization.string("Layout")
         case .printLayout: BookletLocalization.string("Print Layout")
-        case .paperSelection: BookletLocalization.string("Paper")
+        case .paperSelection: BookletLocalization.string("Options")
         case .cuttingMarks: BookletLocalization.string("Cut Marks")
         case .bindingEffect: BookletLocalization.string("Binding")
         case .review: BookletLocalization.string("Review")

@@ -2,9 +2,10 @@ import XCTest
 
 /// 小册子（Booklet）工具在移动端的七步向导。
 ///
-/// 移动端是「版式 → 拼版预览 → 纸张与选项 → 总览 → 导出」的七步向导，阶段由
+/// 移动端是「版式 → 拼版预览 → 选项 → 总览 → 导出」的七步向导，阶段由
 /// 底部「上一步 / 下一步」线性推进，每一屏只回答一件事。版式单独成一步并配
 /// 效果图，因为它是唯一会改变页序的选择，埋在参数面板里用户看不出差别。
+/// 纸张只在拼版预览里选，选项步骤不再重复同一设置。
 /// 因此这里覆盖的是：阶段推进、版式卡片、每张纸的正反面切换、参数面板的
 /// 绑定与门控、拼版页序正确性。
 final class BookletMakerMobileBookletUITests: BookletMakerMobileUITestCase {
@@ -30,9 +31,11 @@ final class BookletMakerMobileBookletUITests: BookletMakerMobileUITestCase {
 
         next.tap()
         XCTAssertEqual(waitForText(of: stageTitle, toBe: "Print Layout"), "Print Layout")
+        XCTAssertTrue(scrollTo("printLayout.paper"), "拼版预览应提供纸张选择")
 
         next.tap()
-        XCTAssertEqual(waitForText(of: stageTitle, toBe: "Paper and Options"), "Paper and Options")
+        XCTAssertEqual(waitForText(of: stageTitle, toBe: "Options"), "Options")
+        XCTAssertFalse(element("params.paper").exists, "选项步骤不应重复纸张选择")
 
         next.tap()
         XCTAssertEqual(waitForText(of: stageTitle, toBe: "Review"), "Review")
@@ -158,13 +161,20 @@ final class BookletMakerMobileBookletUITests: BookletMakerMobileUITestCase {
         }
     }
 
-    /// 参数面板的纸张与间距控件均可见可用。
+    /// 参数面板的间距与打印控件均可见可用。
+    ///
+    /// 纸张只在拼版预览里选：选项步骤若再放一个纸张 Picker，用户会以为
+    /// 两处设置各自独立，实际改的是同一个 `outputPaper`。
     func testParameterControlsArePresent() {
-        // 版式 → 拼版预览 → 纸张与选项。
-        element("booklet.stepNext").tap()
+        // 版式 → 拼版预览。
         element("booklet.stepNext").tap()
 
-        XCTAssertTrue(scrollTo("params.paper"), "缺少输出纸张设置")
+        XCTAssertTrue(scrollTo("printLayout.paper"), "拼版预览应提供纸张选择")
+
+        // 拼版预览 → 选项。
+        element("booklet.stepNext").tap()
+
+        XCTAssertFalse(element("params.paper").exists, "选项步骤不应重复纸张选择")
         XCTAssertTrue(scrollTo("params.margin"), "缺少边距滑块")
         XCTAssertTrue(scrollTo("params.gutter"), "缺少装订线滑块")
         XCTAssertTrue(scrollTo("params.cutMarks"), "缺少裁切标记开关")
@@ -192,7 +202,7 @@ final class BookletMakerMobileBookletUITests: BookletMakerMobileUITestCase {
     /// 再叠加补白会产生重复空白。允许用户开启会导致页数与预览不一致。
     func testPadBlankDisabledUnderBookletFold() {
         element("booklet.stepNext").tap()  // 版式 → 拼版预览
-        element("booklet.stepNext").tap()  // 拼版预览 → 纸张与选项
+        element("booklet.stepNext").tap()  // 拼版预览 → 选项
         assertDisabled("params.padBlank")
 
         // 回到版式步骤切到简单并排，补白开关应恢复可用。
@@ -215,7 +225,7 @@ final class BookletMakerMobileBookletUITests: BookletMakerMobileUITestCase {
     /// 这是「折起来能不能顺读」的唯一可视检查点。
     func testReviewStageKeepsTheFlipPreview() {
         element("booklet.stepNext").tap()  // 拼版预览
-        element("booklet.stepNext").tap()  // 纸张与选项
+        element("booklet.stepNext").tap()  // 选项
         element("booklet.stepNext").tap()  // 总览
 
         // 先等阶段标题变成「总览」再断言预览：点完「下一步」到视图切换
@@ -235,7 +245,7 @@ final class BookletMakerMobileBookletUITests: BookletMakerMobileUITestCase {
     /// 导出阶段提供分享与保存。
     func testExportStageOffersShareAndSave() {
         element("booklet.stepNext").tap()  // 拼版预览
-        element("booklet.stepNext").tap()  // 纸张与选项
+        element("booklet.stepNext").tap()  // 选项
         element("booklet.stepNext").tap()  // 总览
         element("booklet.stepNext").tap()  // 导出
 

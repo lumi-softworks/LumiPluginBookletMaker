@@ -106,7 +106,7 @@ struct BookletPreviewStageView: View {
         switch currentStage {
         case .layout: BookletLocalization.string("Layout")
         case .printLayout: BookletLocalization.string("Print Layout")
-        case .paperSelection, .cuttingMarks: BookletLocalization.string("Paper and Options")
+        case .paperSelection, .cuttingMarks: BookletLocalization.string("Options")
         case .bindingEffect, .review: BookletLocalization.string("Review")
         case .export: BookletLocalization.string("Export")
         }
@@ -180,6 +180,8 @@ struct BookletPreviewStageView: View {
             }
             .pickerStyle(.menu)
             .tint(BookletMobileStyle.accent)
+            // 纸张选择只在这一步提供；后面的「选项」步骤不再重复。
+            .accessibilityIdentifier("printLayout.paper")
         }
         .font(.body)
         .padding(12)
