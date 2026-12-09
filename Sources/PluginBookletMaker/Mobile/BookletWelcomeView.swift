@@ -1,13 +1,14 @@
 #if os(iOS)
 import SwiftUI
 
-/// 首页：一屏列出三个工具，点卡片进入全屏引导。
+/// 首页：一屏列出三个工具与使用帮助，点卡片进入全屏引导或帮助列表。
 ///
 /// 工具的具体操作说明放在引导页，首页只回答「能做什么」，避免一进来
-/// 就面对文件选择器。
+/// 就面对文件选择器；帮助卡只回答「怎么把文件弄进来」。
 struct BookletWelcomeView: View {
     @ObservedObject var feature: BookletMakerMobileFeature
     let onChooseTool: (BookletMakerMobileFeature.Tool) -> Void
+    let onShowHelp: () -> Void
 
     @State private var showsFoldShowcase = false
 
@@ -47,6 +48,8 @@ struct BookletWelcomeView: View {
                         illustration: .merge,
                         illustrationWidth: illustrationWidth
                     )
+
+                    helpCard
 
                     if let message = feature.sessionErrorMessage {
                         sessionErrorBanner(message)
@@ -96,7 +99,11 @@ struct BookletWelcomeView: View {
                 Button { onChooseTool(tool) } label: {
                     BookletMobileStyle.cardBackground {
                         VStack(alignment: .leading, spacing: 13) {
-                            cardHeader(tool: tool, title: title, subtitle: subtitle)
+                            cardHeader(
+                                systemImage: tool.systemImage,
+                                title: title,
+                                subtitle: subtitle
+                            )
 
                             BookletFileToolIllustrationView(
                                 kind: illustration == .split ? .split : .merge,
@@ -124,7 +131,7 @@ struct BookletWelcomeView: View {
         BookletMobileStyle.cardBackground {
             VStack(alignment: .leading, spacing: 13) {
                 Button { onChooseTool(tool) } label: {
-                    cardHeader(tool: tool, title: title, subtitle: subtitle)
+                    cardHeader(systemImage: tool.systemImage, title: title, subtitle: subtitle)
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("welcome.\(tool.rawValue)Tool")
@@ -138,13 +145,75 @@ struct BookletWelcomeView: View {
         }
     }
 
+    /// 帮助入口：比工具卡轻一档，只用场景标签预告列表里有什么。
+    private var helpCard: some View {
+        Button(action: onShowHelp) {
+            BookletMobileStyle.cardBackground {
+                VStack(alignment: .leading, spacing: 12) {
+                    cardHeader(
+                        systemImage: "questionmark.circle",
+                        title: BookletLocalization.string("Import Help"),
+                        subtitle: BookletLocalization.string(
+                            "WeChat, cloud drives, Mail, Files — every way to import a PDF is here."
+                        )
+                    )
+
+                    // 窄屏放不下一行时退成两行，不截断标签。
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 6) {
+                            ForEach(helpChips, id: \.self, content: helpChip)
+                        }
+                        VStack(alignment: .leading, spacing: 6) {
+                            HStack(spacing: 6) {
+                                ForEach(Array(helpChips.prefix(3)), id: \.self, content: helpChip)
+                            }
+                            HStack(spacing: 6) {
+                                ForEach(Array(helpChips.suffix(2)), id: \.self, content: helpChip)
+                            }
+                        }
+                    }
+
+                    HStack {
+                        Spacer(minLength: 0)
+                        Text(BookletLocalization.string("See All"))
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(BookletMobileStyle.accent)
+                    }
+                }
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("welcome.help")
+    }
+
+    private var helpChips: [String] {
+        [
+            BookletLocalization.string("WeChat"),
+            BookletLocalization.string("Baidu Netdisk"),
+            BookletLocalization.string("Mail"),
+            BookletLocalization.string("Files app"),
+            BookletLocalization.string("More"),
+        ]
+    }
+
+    private func helpChip(_ title: String) -> some View {
+        Text(title)
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(BookletMobileStyle.accent)
+            .padding(.horizontal, 9)
+            .padding(.vertical, 5)
+            .background(BookletMobileStyle.softAccent, in: RoundedRectangle(cornerRadius: 8))
+            .fixedSize()
+    }
+
     private func cardHeader(
-        tool: BookletMakerMobileFeature.Tool,
+        systemImage: String,
         title: String,
         subtitle: String
     ) -> some View {
         HStack(spacing: 12) {
-            Image(systemName: tool.systemImage)
+            Image(systemName: systemImage)
                 .font(.system(size: 21, weight: .semibold))
                 .foregroundStyle(BookletMobileStyle.accent)
                 .frame(width: 46, height: 46)

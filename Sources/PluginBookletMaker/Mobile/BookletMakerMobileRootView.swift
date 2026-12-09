@@ -29,6 +29,7 @@ public struct BookletMakerMobileRootView: View {
     @State private var activeGuide: BookletGuideKind?
     /// 引导打开时落在第几屏。帮助页的「再看一次引导」可以从任意一屏开始。
     @State private var guideInitialPage = 1
+    @State private var isShowingImportHelp = false
     @State private var saveDocument: PDFFileDocument?
     @State private var saveFilename = "booklet"
     @State private var isSavingPresented = false
@@ -125,6 +126,12 @@ public struct BookletMakerMobileRootView: View {
                 onDismiss: closeGuideAndReturnHome
             )
         }
+        .fullScreenCover(isPresented: $isShowingImportHelp) {
+            BookletImportHelpView(
+                onOpenPDF: dismissHelpThenPresentImporter,
+                onClose: { isShowingImportHelp = false }
+            )
+        }
         .confirmationDialog(
             BookletLocalization.string("Choose what you want to do with your PDF."),
             isPresented: toolChoiceBinding,
@@ -144,6 +151,7 @@ public struct BookletMakerMobileRootView: View {
             // 外部传入的文档自带工具选择：撤下可能盖住工作台的全屏引导与选择器。
             guard isChoosing else { return }
             activeGuide = nil
+            isShowingImportHelp = false
             isImporterPresented = false
             navigationPath = NavigationPath()
         }
@@ -218,7 +226,8 @@ public struct BookletMakerMobileRootView: View {
             case .welcome, .failed:
                 BookletWelcomeView(
                     feature: feature,
-                    onChooseTool: startGuide(for:)
+                    onChooseTool: startGuide(for:),
+                    onShowHelp: { isShowingImportHelp = true }
                 )
             case .importing:
                 importingView
@@ -312,6 +321,16 @@ public struct BookletMakerMobileRootView: View {
     /// 因此让 cover 的关闭动画先走完再弹出选择器。
     private func dismissGuideThenPresentImporter() {
         activeGuide = nil
+        presentImporterAfterCoverDismisses()
+    }
+
+    /// 帮助列表同样要先把全屏 cover 撤下，再拉起系统文件选择器。
+    private func dismissHelpThenPresentImporter() {
+        isShowingImportHelp = false
+        presentImporterAfterCoverDismisses()
+    }
+
+    private func presentImporterAfterCoverDismisses() {
         Task { @MainActor in
             try? await Task.sleep(for: .milliseconds(300))
             isImporterPresented = true
