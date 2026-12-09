@@ -20,5 +20,18 @@ struct BookletMakerMainView: View {
         }
         .frame(maxWidth: .infinity)
         .frame(maxHeight: .infinity)
+        .confirmationDialog(
+            BookletLocalization.string("Choose what you want to do with your PDF."),
+            isPresented: $viewModel.isChoosingToolForIncomingDocument,
+            titleVisibility: .visible
+        ) {
+            Button(BookletLocalization.string("Split PDF")) {
+                viewModel.selectedTool = .split
+            }
+            Button(BookletLocalization.string("Booklet")) {
+                viewModel.selectedTool = .booklet
+            }
+            Button(BookletLocalization.string("Cancel"), role: .cancel) {}
+        }
     }
 }

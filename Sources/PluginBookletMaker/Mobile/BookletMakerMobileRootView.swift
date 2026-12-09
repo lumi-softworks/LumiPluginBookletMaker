@@ -125,6 +125,28 @@ public struct BookletMakerMobileRootView: View {
                 onDismiss: closeGuideAndReturnHome
             )
         }
+        .confirmationDialog(
+            BookletLocalization.string("Choose what you want to do with your PDF."),
+            isPresented: toolChoiceBinding,
+            titleVisibility: .visible
+        ) {
+            Button(BookletLocalization.string("Split PDF")) {
+                feature.chooseToolForIncomingDocument(.split)
+            }
+            Button(BookletLocalization.string("Booklet")) {
+                feature.chooseToolForIncomingDocument(.booklet)
+            }
+            Button(BookletLocalization.string("Cancel"), role: .cancel) {
+                feature.dismissToolChoiceForIncomingDocument()
+            }
+        }
+        .onChange(of: feature.isChoosingToolForIncomingDocument) { _, isChoosing in
+            // 外部传入的文档自带工具选择：撤下可能盖住工作台的全屏引导与选择器。
+            guard isChoosing else { return }
+            activeGuide = nil
+            isImporterPresented = false
+            navigationPath = NavigationPath()
+        }
         .tint(BookletMobileStyle.accent)
         .onChange(of: workspace.phase) { _, phase in
             // 进入工作台或回到首页时清空导航栈，避免退回被覆盖的中间页面。
@@ -329,6 +351,16 @@ public struct BookletMakerMobileRootView: View {
         Binding(
             get: { workspace.presentation },
             set: { workspace.present($0) }
+        )
+    }
+
+    private var toolChoiceBinding: Binding<Bool> {
+        Binding(
+            get: { feature.isChoosingToolForIncomingDocument },
+            set: { isPresented in
+                guard !isPresented else { return }
+                feature.dismissToolChoiceForIncomingDocument()
+            }
         )
     }
 

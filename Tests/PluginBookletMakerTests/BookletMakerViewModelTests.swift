@@ -124,6 +124,29 @@ final class BookletMakerViewModelTests: XCTestCase {
         XCTAssertTrue(viewModel.canExport)
     }
 
+    func testIncomingDocumentLoadsAndAsksForATool() async throws {
+        let url = try makeSourcePDF(pageCount: 4)
+        defer { try? FileManager.default.removeItem(at: url) }
+        let viewModel = BookletMakerViewModel()
+
+        await viewModel.openIncomingDocument(url)
+
+        XCTAssertFalse(viewModel.currentDocument.isDemo)
+        XCTAssertEqual(viewModel.currentDocument.pageCount, 4)
+        XCTAssertTrue(viewModel.isChoosingToolForIncomingDocument)
+    }
+
+    func testUnreadableIncomingDocumentDoesNotAskForATool() async {
+        let viewModel = BookletMakerViewModel()
+        let missingURL = FileManager.default.temporaryDirectory
+            .appendingPathComponent("missing-\(UUID().uuidString).pdf")
+
+        await viewModel.openIncomingDocument(missingURL)
+
+        XCTAssertNotNil(viewModel.errorMessage)
+        XCTAssertFalse(viewModel.isChoosingToolForIncomingDocument)
+    }
+
     func testFailedSelectionPreservesCurrentDocument() async {
         let viewModel = BookletMakerViewModel()
         let originalID = viewModel.currentDocument.id

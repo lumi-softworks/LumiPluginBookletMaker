@@ -43,6 +43,9 @@ public final class BookletMakerMobileFeature: ObservableObject {
     /// The outcome of the most recent export, driving the result sheet.
     @Published private(set) var exportOutcome: ExportOutcome?
 
+    /// True while an externally shared PDF waits for the user to pick a tool.
+    @Published private(set) var isChoosingToolForIncomingDocument = false
+
     enum ExportOutcome: Identifiable, Equatable {
         case success(urls: [URL])
         case failure(message: String)
@@ -186,6 +189,30 @@ public final class BookletMakerMobileFeature: ObservableObject {
     public func dismissSessionError() {
         sessionErrorMessage = nil
         workspace.dismissFailure()
+    }
+
+    // MARK: - Incoming documents
+
+    /// Open a PDF handed over by the system (share sheet, "Open in…").
+    ///
+    /// The running session is discarded first so the incoming file always
+    /// lands in a clean workspace, and the tool is imported as a single
+    /// document — the user picks split or booklet afterwards.
+    public func handleIncomingDocument(_ url: URL) async {
+        closeDocument()
+        chooseToolForNewDocument(.booklet)
+        await importDocument(from: url)
+        isChoosingToolForIncomingDocument = viewModel.errorMessage == nil
+            && sessionErrorMessage == nil
+    }
+
+    public func chooseToolForIncomingDocument(_ tool: Tool) {
+        isChoosingToolForIncomingDocument = false
+        selectedTool = tool
+    }
+
+    public func dismissToolChoiceForIncomingDocument() {
+        isChoosingToolForIncomingDocument = false
     }
 
     // MARK: - Tool routing

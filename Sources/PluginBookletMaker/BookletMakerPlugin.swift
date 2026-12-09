@@ -249,6 +249,21 @@ public final class BookletMakerPlugin: SuperPlugin, PluginDataMigrating, SuperLo
         #endif
     }
 
+    // MARK: - Incoming documents
+
+    /// Open a PDF handed over by the system (share sheet, "Open with", Dock drop).
+    ///
+    /// Hosts route external URLs here; the plugin imports the file and lets the
+    /// user decide whether to split it or turn it into a booklet.
+    public func handleIncomingPDF(_ url: URL) async {
+        guard url.pathExtension.lowercased() == "pdf" else { return }
+        #if os(iOS)
+        await mobileFeature.handleIncomingDocument(url)
+        #else
+        await sharedViewModel.openIncomingDocument(url)
+        #endif
+    }
+
     // MARK: - Save Panel
 
     private func presentSavePanel() {

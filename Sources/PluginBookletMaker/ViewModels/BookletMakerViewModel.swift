@@ -65,6 +65,9 @@ final class BookletMakerViewModel: ObservableObject, SuperLog {
     /// Tool currently displayed in the rail and workspace.
     @Published var selectedTool: PDFTool = .booklet
 
+    /// True while an externally shared PDF waits for the user to pick a tool.
+    @Published var isChoosingToolForIncomingDocument = false
+
     /// Current imposition settings.
     @Published var settings: BookletSettings = .init()
 
@@ -221,6 +224,16 @@ final class BookletMakerViewModel: ObservableObject, SuperLog {
     }
 
     // MARK: - Input handling
+
+    /// Open a PDF handed over by the system and ask the user which tool to run.
+    ///
+    /// The tool is left untouched: `isChoosingToolForIncomingDocument` tells
+    /// the workspace to offer split or booklet once the file is readable.
+    func openIncomingDocument(_ url: URL) async {
+        await loadPDF(url)
+        guard errorMessage == nil else { return }
+        isChoosingToolForIncomingDocument = true
+    }
 
     /// Load a PDF. Cancels any in-flight work, then inspects the file.
     func loadPDF(_ url: URL) async {
