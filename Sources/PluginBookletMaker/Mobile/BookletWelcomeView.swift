@@ -9,6 +9,9 @@ struct BookletWelcomeView: View {
     @ObservedObject var feature: BookletMakerMobileFeature
     let onChooseTool: (BookletMakerMobileFeature.Tool) -> Void
     let onShowHelp: () -> Void
+    /// 顶栏标题。由根视图按宿主身份解析：独立 App 是产品名，
+    /// 共用宿主（Lumi）是插件功能名。
+    let appTitle: String
 
     @State private var showsFoldShowcase = false
 
@@ -68,7 +71,7 @@ struct BookletWelcomeView: View {
         .fullScreenCover(isPresented: $showsFoldShowcase) {
             BookletFoldShowcaseView(onClose: { showsFoldShowcase = false })
         }
-        .navigationTitle(BookletLocalization.string("Booklet Maker"))
+        .navigationTitle(appTitle)
         .navigationBarTitleDisplayMode(.inline)
         // 导航栏工具栏由根视图统一挂载（首页与工具页共用 `documentMenu`），
         // 这里不再自带一份，避免同一屏出现两个「更多」菜单。

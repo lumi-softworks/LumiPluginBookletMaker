@@ -59,6 +59,12 @@ public final class BookletMakerPlugin: SuperPlugin, PluginDataMigrating, SuperLo
     private let onWorkspaceActivate: VisibilityHook?
     private let onWorkspaceDeactivate: VisibilityHook?
 
+    /// 宿主 App 的产品名（中文即「超级小册子」）。
+    ///
+    /// 独立 App 的移动端顶栏显示产品名；共享宿主（Lumi）不传，回退到
+    /// 插件功能名「Booklet Maker」，避免插件占用宿主品牌位。
+    public let appDisplayName: String?
+
     /// 插件级唯一的 BookletMakerViewModel 实例。
     /// 通过 rail 面板与内容区同时注入，让 BookletMakerRailView（侧边栏）与
     /// BookletMakerMainView（内容区）共享同一份配置状态，
@@ -80,17 +86,21 @@ public final class BookletMakerPlugin: SuperPlugin, PluginDataMigrating, SuperLo
     ///   - order: 加载顺序（数值越小越先 `onBoot`）。
     ///   - policy: 启用策略由宿主决定。Lumi 默认将本插件作为可选功能，
     ///     BookletMaker 专用宿主则以 `.required` 装配它。
+    ///   - appDisplayName: 宿主 App 的产品名。移动端顶栏与帮助页的 App 名称
+    ///     用它；不传时回退到功能名，供共用插件的宿主使用。
     ///   - onWorkspaceActivate: 工作台激活时的宿主钩子，Lumi 用于隐藏聊天区。
     ///   - onWorkspaceDeactivate: 工作台退出时的宿主钩子，Lumi 用于恢复聊天区。
     public init(
         id: String = BookletMakerPlugin.defaultPluginID,
         order: Int = 880,
         policy: PluginEnablePolicy = .disabledByDefault,
+        appDisplayName: String? = nil,
         onWorkspaceActivate: VisibilityHook? = nil,
         onWorkspaceDeactivate: VisibilityHook? = nil
     ) {
         self.id = id
         self.order = order
+        self.appDisplayName = appDisplayName
         self.onWorkspaceActivate = onWorkspaceActivate
         self.onWorkspaceDeactivate = onWorkspaceDeactivate
         self.metadata = PluginMetadata(
@@ -241,7 +251,8 @@ public final class BookletMakerPlugin: SuperPlugin, PluginDataMigrating, SuperLo
                 AnyView(
                     BookletMakerMobilePage(
                         feature: feature,
-                        navigationBar: navigationBar
+                        navigationBar: navigationBar,
+                        appDisplayName: self.appDisplayName
                     )
                 )
             },

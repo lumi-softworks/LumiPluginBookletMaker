@@ -24,6 +24,11 @@ public struct BookletMakerMobileRootView: View {
     /// 传递进这条嵌套的导航栈。因此宿主（例如设置齿轮）无法从外面往这里塞
     /// 工具栏项，只能把项收集好传进来，由本视图挂到**栈内内容**上。
     public let trailingToolbarItems: [AnyView]
+    /// 宿主 App 的产品名（如「超级小册子」），用于顶栏标题。
+    ///
+    /// 共用本插件的宿主（Lumi）不传，标题回退到功能名「Booklet Maker」，
+    /// 避免插件把自己的品牌写进别的 App。
+    public let appDisplayName: String?
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @State private var isImporterPresented = false
     @State private var activeGuide: BookletGuideKind?
@@ -37,11 +42,18 @@ public struct BookletMakerMobileRootView: View {
 
     public init(
         feature: BookletMakerMobileFeature,
-        trailingToolbarItems: [AnyView] = []
+        trailingToolbarItems: [AnyView] = [],
+        appDisplayName: String? = nil
     ) {
         _feature = StateObject(wrappedValue: feature)
         _workspace = ObservedObject(wrappedValue: feature.workspace)
         self.trailingToolbarItems = trailingToolbarItems
+        self.appDisplayName = appDisplayName
+    }
+
+    /// 顶栏标题：独立 App 显示宿主产品名，共用宿主（Lumi）回退到插件功能名。
+    private var appTitle: String {
+        appDisplayName ?? BookletLocalization.string("Booklet Maker")
     }
 
     private var isDocumentPhase: Bool {
@@ -172,7 +184,7 @@ public struct BookletMakerMobileRootView: View {
         NavigationSplitView {
             iPadSidebar
                 .modifier(TrailingToolbarItemsModifier(items: trailingToolbarItems))
-                .navigationTitle(BookletLocalization.string("Booklet Maker"))
+                .navigationTitle(appTitle)
                 .navigationBarTitleDisplayMode(.inline)
         } detail: {
             NavigationStack {
@@ -227,7 +239,8 @@ public struct BookletMakerMobileRootView: View {
                 BookletWelcomeView(
                     feature: feature,
                     onChooseTool: startGuide(for:),
-                    onShowHelp: { isShowingImportHelp = true }
+                    onShowHelp: { isShowingImportHelp = true },
+                    appTitle: appTitle
                 )
             case .importing:
                 importingView
@@ -399,7 +412,7 @@ public struct BookletMakerMobileRootView: View {
                 .foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .navigationTitle(BookletLocalization.string("Booklet Maker"))
+        .navigationTitle(appTitle)
         .navigationBarTitleDisplayMode(.inline)
     }
 }

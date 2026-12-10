@@ -11,10 +11,17 @@ import SwiftUI
 @MainActor
 struct BookletMakerMobilePage: View {
     let feature: BookletMakerMobileFeature
+    /// 宿主 App 的产品名；nil 时页面标题回退到插件功能名。
+    let appDisplayName: String?
     @StateObject private var navigationItems: MobileNavigationItemsBridge
 
-    init(feature: BookletMakerMobileFeature, navigationBar: (any IOSNavigationBarProviding)?) {
+    init(
+        feature: BookletMakerMobileFeature,
+        navigationBar: (any IOSNavigationBarProviding)?,
+        appDisplayName: String? = nil
+    ) {
         self.feature = feature
+        self.appDisplayName = appDisplayName
         _navigationItems = StateObject(
             wrappedValue: MobileNavigationItemsBridge(provider: navigationBar)
         )
@@ -23,7 +30,8 @@ struct BookletMakerMobilePage: View {
     var body: some View {
         BookletMakerMobileRootView(
             feature: feature,
-            trailingToolbarItems: navigationItems.items
+            trailingToolbarItems: navigationItems.items,
+            appDisplayName: appDisplayName
         )
     }
 }

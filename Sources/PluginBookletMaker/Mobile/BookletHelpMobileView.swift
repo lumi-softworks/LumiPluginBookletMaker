@@ -5,6 +5,15 @@ import SwiftUI
 struct BookletHelpMobileView: View {
     var onOpenGuide: ((BookletGuideKind) -> Void)?
 
+    /// 帮助页「App」一栏的名称必须就是宿主 App 的名字。
+    ///
+    /// 插件由多个宿主共用：BookletMaker 显示「超级小册子」，Lumi 显示 Lumi，
+    /// 都与用户桌面上的图标名一致，因此从宿主 bundle 取。
+    private var hostAppName: String {
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String
+            ?? BookletLocalization.string("Booklet Maker")
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
@@ -54,7 +63,7 @@ struct BookletHelpMobileView: View {
                 .background(BookletMobileStyle.card, in: RoundedRectangle(cornerRadius: 14))
 
                 section(BookletLocalization.string("About")) {
-                    LabeledContent(BookletLocalization.string("App"), value: BookletLocalization.string("Booklet Maker"))
+                    LabeledContent(BookletLocalization.string("App"), value: hostAppName)
                     Divider()
                     LabeledContent(BookletLocalization.string("Version"), value: versionString)
                 }
@@ -76,7 +85,7 @@ struct BookletHelpMobileView: View {
                 .frame(width: 48, height: 48)
                 .background(BookletMobileStyle.actionFill, in: RoundedRectangle(cornerRadius: 12))
             VStack(alignment: .leading, spacing: 3) {
-                Text(BookletLocalization.string("Booklet Maker"))
+                Text(hostAppName)
                     .font(.headline)
                 Text(BookletLocalization.string("Version %@ · processed on this device", versionString))
                     .font(.caption)
