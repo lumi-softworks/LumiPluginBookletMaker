@@ -8,6 +8,12 @@ struct BookletMakerRailView: View {
     @LumiTheme private var theme
 
     @ObservedObject var viewModel: BookletMakerViewModel
+    /// 宿主是否显示 rail 顶部的工具选择器。
+    ///
+    /// 有工具栏工具标签的宿主（独立 App 的 macOS 桌面）把它关掉，
+    /// 避免同一组工具在两个位置重复出现；visionOS 等没有工具栏标签的
+    /// 宿主保留它作为唯一的切换入口。
+    var showsToolPicker: Bool = true
     let onExportBooklet: () -> Void
     let onExportSplit: () -> Void
     let onExportMerge: () -> Void
@@ -16,9 +22,10 @@ struct BookletMakerRailView: View {
         VStack(spacing: 0) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    toolPicker
-
-                    AppDivider()
+                    if showsToolPicker {
+                        toolPicker
+                        AppDivider()
+                    }
 
                     BookletDropZoneView(viewModel: viewModel)
 

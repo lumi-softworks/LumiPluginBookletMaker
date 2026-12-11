@@ -65,6 +65,12 @@ public final class BookletMakerPlugin: SuperPlugin, PluginDataMigrating, SuperLo
     /// 插件功能名「Booklet Maker」，避免插件占用宿主品牌位。
     public let appDisplayName: String?
 
+    /// 是否在 rail 顶部显示工具选择器。
+    ///
+    /// 宿主已有工具栏工具标签（独立 App 的 macOS 桌面）时传 false，
+    /// 避免工具选择在两个位置重复；没有工具栏标签的宿主保留默认值。
+    private let showsRailToolPicker: Bool
+
     /// 插件级唯一的 BookletMakerViewModel 实例。
     /// 通过 rail 面板与内容区同时注入，让 BookletMakerRailView（侧边栏）与
     /// BookletMakerMainView（内容区）共享同一份配置状态，
@@ -95,12 +101,14 @@ public final class BookletMakerPlugin: SuperPlugin, PluginDataMigrating, SuperLo
         order: Int = 880,
         policy: PluginEnablePolicy = .disabledByDefault,
         appDisplayName: String? = nil,
+        showsRailToolPicker: Bool = true,
         onWorkspaceActivate: VisibilityHook? = nil,
         onWorkspaceDeactivate: VisibilityHook? = nil
     ) {
         self.id = id
         self.order = order
         self.appDisplayName = appDisplayName
+        self.showsRailToolPicker = showsRailToolPicker
         self.onWorkspaceActivate = onWorkspaceActivate
         self.onWorkspaceDeactivate = onWorkspaceDeactivate
         self.metadata = PluginMetadata(
@@ -161,6 +169,7 @@ public final class BookletMakerPlugin: SuperPlugin, PluginDataMigrating, SuperLo
             ) {
                 BookletMakerRailView(
                     viewModel: self.sharedViewModel,
+                    showsToolPicker: self.showsRailToolPicker,
                     onExportBooklet: { self.presentSavePanel() },
                     onExportSplit: { self.presentSplitDirectoryPanel() },
                     onExportMerge: { self.presentMergeSavePanel() }
